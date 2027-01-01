@@ -47,8 +47,8 @@
       --border-hairline: rgba(255, 255, 255, 0.08);
       --border-strong: rgba(255, 255, 255, 0.18);
 
-      --scrim-hero: linear-gradient(180deg, rgba(9, 9, 11, 0.35) 0%, rgba(9, 9, 11, 0.78) 65%, rgba(9, 9, 11, 0.96) 100%);
-      --scrim-card: linear-gradient(180deg, rgba(9, 9, 11, 0.08) 0%, rgba(9, 9, 11, 0.88) 100%);
+      --scrim-hero: linear-gradient(180deg, rgba(9, 9, 11, 0.08) 0%, rgba(9, 9, 11, 0.34) 48%, rgba(9, 9, 11, 0.88) 100%);
+      --scrim-card: linear-gradient(180deg, rgba(9, 9, 11, 0.02) 0%, rgba(9, 9, 11, 0.25) 45%, rgba(9, 9, 11, 0.82) 100%);
       --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.45);
 
       --radius-sm: 4px;
@@ -678,9 +678,10 @@
       overflow: hidden;
       border: 1px solid var(--border-hairline);
       aspect-ratio: 16 / 9;
+      min-height: 240px;
       max-height: 310px;
       width: 100%;
-      background: var(--bg-surface);
+      background: #18181B;
     }
 
     .media-banner img {
@@ -704,10 +705,11 @@
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-md);
       overflow: hidden;
+      min-height: 240px;
       aspect-ratio: 16 / 10;
       display: flex;
       align-items: flex-end;
-      background: var(--bg-surface);
+      background: #18181B;
     }
 
     .photo-card img {
@@ -1372,6 +1374,12 @@
       rack: 'assets/images/craft-rack-cabling.jpg'
     };
 
+    const PRELOADED_IMAGES = Object.values(IMAGES).map(function (src) {
+      const img = new Image();
+      img.src = src;
+      return img;
+    });
+
     const CORE_PILLARS = [
       { id: '01', title: 'Structured Cabling & Wi-Fi', tag: 'Cat6A / Fiber / UniFi', copy: 'Concealed drops and ceiling access points wired to handle stucco and CMU block walls.' },
       { id: '02', title: 'Home Audio & Room Acoustics', tag: 'In-Ceiling / Patio / Acoustic', copy: 'Multi-room sound, media rooms, and reflection control without estate minimums.' },
@@ -1743,7 +1751,7 @@
     function renderP1() {
       return `
         <section class="media-hero">
-          <img src="${IMAGES.hero}" alt="Scottsdale desert home courtyard at twilight with recessed lighting and ceiling speakers" />
+          <img src="${IMAGES.hero}" loading="eager" decoding="sync" alt="Scottsdale desert home courtyard at twilight with recessed lighting and ceiling speakers" />
           <div class="media-hero-scrim"></div>
           <div class="media-hero-content">
             <span class="eyebrow">SCOTTSDALE · GLENDALE · PHOENIX METRO</span>
@@ -1761,7 +1769,7 @@
 
         <section class="grid-2">
           <article class="photo-card">
-            <img src="${IMAGES.home}" alt="Dark walnut acoustic slats and recessed ceiling speakers in a Scottsdale living room" />
+            <img src="${IMAGES.home}" loading="eager" decoding="sync" alt="Dark walnut acoustic slats and recessed ceiling speakers in a Scottsdale living room" />
             <div class="photo-card-overlay">
               <span class="segment-pill home" style="align-self:flex-start;">${svgIcon('home')}Home</span>
               <h2 class="cell-title" style="font-size:1.25rem;">Home Low-Voltage, Wi-Fi &amp; Media</h2>
@@ -1770,7 +1778,7 @@
             </div>
           </article>
           <article class="photo-card">
-            <img src="${IMAGES.office}" alt="Arizona office conference room with charcoal acoustic panels and clean walnut table" />
+            <img src="${IMAGES.office}" loading="eager" decoding="sync" alt="Arizona office conference room with charcoal acoustic panels and clean walnut table" />
             <div class="photo-card-overlay">
               <span class="segment-pill office" style="align-self:flex-start;">${svgIcon('office')}Office</span>
               <h2 class="cell-title" style="font-size:1.25rem;">Office AV, Racks &amp; Privacy</h2>
@@ -1798,7 +1806,7 @@
 
         <section class="grid-2" style="align-items:stretch;">
           <div class="photo-card" style="aspect-ratio:auto;min-height:260px;">
-            <img src="${IMAGES.rack}" alt="Matte-black low-voltage network rack with dressed Cat6A patch cables and port labels" />
+            <img src="${IMAGES.rack}" loading="eager" decoding="sync" alt="Matte-black low-voltage network rack with dressed Cat6A patch cables and port labels" />
             <div class="photo-card-overlay">
               <span class="eyebrow">LABELED HANDOFF</span>
               <h3 class="cell-title">Every cable tested, dressed, and documented.</h3>
@@ -1857,7 +1865,7 @@
     function renderP2() {
       return `
         <section class="media-banner">
-          <img src="${IMAGES.home}" alt="Modern Scottsdale twilight living room with fluted walnut acoustic panels and recessed speakers" />
+          <img src="${IMAGES.home}" loading="eager" decoding="sync" alt="Modern Scottsdale twilight living room with fluted walnut acoustic panels and recessed speakers" />
           <div class="media-banner-scrim">
             <span class="eyebrow">P2 / HOME SERVICES</span>
             <h1 class="display-hero" style="margin-bottom:4px;">Home Low-Voltage &amp; Acoustics</h1>
@@ -1877,7 +1885,7 @@
     function renderP3() {
       return `
         <section class="media-banner">
-          <img src="${IMAGES.office}" alt="Modern Arizona office conference room with charcoal acoustic panels and concealed cabling" />
+          <img src="${IMAGES.office}" loading="eager" decoding="sync" alt="Modern Arizona office conference room with charcoal acoustic panels and concealed cabling" />
           <div class="media-banner-scrim">
             <span class="eyebrow">P3 / OFFICE SERVICES</span>
             <h1 class="display-hero" style="margin-bottom:4px;">Clean Infrastructure for Offices</h1>
@@ -1919,7 +1927,7 @@
           return `
             <section id="${corridor.anchor}" style="display:flex;flex-direction:column;gap:16px;">
               <div class="media-banner">
-                <img src="${corridor.image}" alt="${escapeHtml(corridor.imageAlt)}" />
+                <img src="${corridor.image}" loading="eager" decoding="sync" alt="${escapeHtml(corridor.imageAlt)}" />
                 <div class="media-banner-scrim">
                   <div class="cell-top">
                     <span class="eyebrow">#${corridor.anchor} / SERVICE CORRIDOR</span>
@@ -1973,7 +1981,7 @@
       const previewImg = getPreviewImageForBrief(brief);
       return `
         <div class="draft-media">
-          <img src="${previewImg.src}" alt="${escapeHtml(previewImg.label)}" />
+          <img src="${previewImg.src}" loading="eager" decoding="sync" alt="${escapeHtml(previewImg.label)}" />
           <div class="draft-media-caption">
             <span>${escapeHtml(previewImg.label)}</span>
             <span class="tabular">${draft.mailtoCharCount} / ${MAX_MAILTO_BODY_CHARS}</span>
@@ -2190,7 +2198,7 @@
             ${renderServiceCell(HOME_SERVICES[1])}
           </div>
           <article class="photo-card">
-            <img src="${IMAGES.rack}" alt="Matte-black low-voltage equipment rack with labeled Cat6A patch panel" />
+            <img src="${IMAGES.rack}" loading="eager" decoding="sync" alt="Matte-black low-voltage equipment rack with labeled Cat6A patch panel" />
             <div class="photo-card-overlay">
               <span class="corridor-badge" style="align-self:flex-start;">Labeled Handoff</span>
               <h3 class="cell-title">Editorial Photo Card Specimen</h3>

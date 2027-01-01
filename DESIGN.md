@@ -43,8 +43,8 @@ Engineering-ready design tokens, typography, UI primitives (`DS1`), composite co
 | `--status-danger-soft` | `rgba(248, 113, 113, 0.12)` | Validation error fill |
 | `--border-hairline` | `rgba(255, 255, 255, 0.08)` | 1px architectural grid lines and dividers |
 | `--border-strong` | `rgba(255, 255, 255, 0.18)` | Input borders, interactive outlines, focus rings |
-| `--scrim-hero` | `linear-gradient(180deg, rgba(9, 9, 11, 0.35) 0%, rgba(9, 9, 11, 0.78) 65%, rgba(9, 9, 11, 0.96) 100%)` | Photographic hero contrast scrim |
-| `--scrim-card` | `linear-gradient(180deg, rgba(9, 9, 11, 0.08) 0%, rgba(9, 9, 11, 0.88) 100%)` | Photo card overlay scrim |
+| `--scrim-hero` | `linear-gradient(180deg, rgba(9, 9, 11, 0.08) 0%, rgba(9, 9, 11, 0.34) 48%, rgba(9, 9, 11, 0.88) 100%)` | Photographic hero contrast scrim |
+| `--scrim-card` | `linear-gradient(180deg, rgba(9, 9, 11, 0.02) 0%, rgba(9, 9, 11, 0.25) 45%, rgba(9, 9, 11, 0.82) 100%)` | Photo card overlay scrim |
 | `--shadow-card` | `0 12px 32px rgba(0, 0, 0, 0.45)` | Modal and frame depth |
 
 ### 2.2 Domain-Specific Semantic Tokens
