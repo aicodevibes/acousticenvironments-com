@@ -1,6 +1,6 @@
 # Acoustic Environments — Agent Guide
 
-Static HTML, CSS, and JavaScript website for **Acoustic Environments** (`acousticenvironments.com`), a home and light office low-voltage professional services company serving Scottsdale, Glendale, and the surrounding Phoenix metro area. Primary CTA: `info@acousticenvironments.com`.
+Static HTML, CSS, and JavaScript website for **Acoustic Environments** (`acousticenvironments.com`), a home and office low-voltage professional services company serving Scottsdale, Glendale, and the surrounding Phoenix metro area. Primary CTA: `info@acousticenvironments.com`.
 
 ## Agent skills
 

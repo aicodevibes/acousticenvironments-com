@@ -1,105 +1,60 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="light dark" />
-  <title>Acoustic Environments — Interactive Design Kit & Storyboard</title>
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem('ae_storyboard_theme');
-        var theme = saved === 'dark' || saved === 'light' ? saved : 'light';
-        document.documentElement.dataset.theme = theme;
-        var meta = document.querySelector('meta[name="color-scheme"]');
-        if (meta) meta.setAttribute('content', theme === 'dark' ? 'dark light' : 'light dark');
-      } catch (e) {
-        document.documentElement.dataset.theme = 'light';
-      }
-    })();
-  </script>
+  <meta name="color-scheme" content="dark" />
+  <title>Acoustic Environments — Storyboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
   <style>
     /* =====================================================================
-       DESIGN TOKENS — Synced 1:1 with DESIGN.md Section 2
+       DESIGN TOKENS — Sonoran Obsidian (Dark-Only, Synced 1:1 with DESIGN.md)
        ===================================================================== */
-    :root,
-    :root[data-theme="light"] {
-      --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
-      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    :root {
+      --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-sans: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-      --bg-canvas: #F7F5F0;
-      --bg-surface: #FFFFFF;
-      --bg-surface-alt: #EFECE5;
-      --bg-surface-glass: rgba(247, 245, 240, 0.88);
-      --bg-studio: #171614;
+      --bg-canvas: #09090B;
+      --bg-surface: #111113;
+      --bg-surface-alt: #18181B;
+      --bg-surface-glass: rgba(9, 9, 11, 0.84);
+      --bg-studio: #050506;
 
-      --text-primary: #1A1917;
-      --text-secondary: #4A4741;
-      --text-muted: #69645B;
+      --text-primary: #F4F4F5;
+      --text-secondary: #A1A1AA;
+      --text-muted: #71717A;
 
-      --accent-primary: #A64B2A;
-      --accent-primary-hover: #8C3D20;
-      --accent-primary-soft: rgba(166, 75, 42, 0.10);
+      --accent-primary: #D4845A;
+      --accent-primary-hover: #E0966F;
+      --accent-primary-soft: rgba(212, 132, 90, 0.14);
 
-      --accent-secondary: #2F5249;
-      --accent-secondary-soft: rgba(47, 82, 73, 0.10);
+      --accent-secondary: #7FA89B;
+      --accent-secondary-soft: rgba(127, 168, 155, 0.14);
 
-      --status-ok: #1F6B48;
-      --status-ok-soft: rgba(31, 107, 72, 0.12);
-      --status-warn: #9A5B13;
-      --status-warn-soft: rgba(154, 91, 19, 0.12);
-      --status-danger: #B42318;
-      --status-danger-soft: rgba(180, 35, 24, 0.10);
+      --status-ok: #4ADE80;
+      --status-ok-soft: rgba(74, 222, 128, 0.12);
+      --status-warn: #FBBF24;
+      --status-warn-soft: rgba(251, 191, 36, 0.12);
+      --status-danger: #F87171;
+      --status-danger-soft: rgba(248, 113, 113, 0.12);
 
-      --border-hairline: #DDD7CC;
-      --border-strong: #BFB7A9;
+      --border-hairline: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.18);
 
-      --hero-gradient: linear-gradient(135deg, rgba(166, 75, 42, 0.08) 0%, rgba(47, 82, 73, 0.06) 100%);
-      --shadow-card: 0 1px 2px rgba(26, 25, 23, 0.05), 0 8px 24px rgba(26, 25, 23, 0.04);
+      --scrim-hero: linear-gradient(180deg, rgba(9, 9, 11, 0.35) 0%, rgba(9, 9, 11, 0.78) 65%, rgba(9, 9, 11, 0.96) 100%);
+      --scrim-card: linear-gradient(180deg, rgba(9, 9, 11, 0.08) 0%, rgba(9, 9, 11, 0.88) 100%);
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.45);
 
       --radius-sm: 4px;
-      --radius-md: 10px;
-      --radius-lg: 14px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
       --radius-pill: 999px;
-    }
-
-    :root[data-theme="dark"] {
-      --bg-canvas: #141413;
-      --bg-surface: #1D1C1A;
-      --bg-surface-alt: #262421;
-      --bg-surface-glass: rgba(20, 20, 19, 0.88);
-      --bg-studio: #0D0D0C;
-
-      --text-primary: #F3EFE8;
-      --text-secondary: #C7C0B5;
-      --text-muted: #9A9387;
-
-      --accent-primary: #D97B56;
-      --accent-primary-hover: #E5906E;
-      --accent-primary-soft: rgba(217, 123, 86, 0.16);
-
-      --accent-secondary: #75A89A;
-      --accent-secondary-soft: rgba(117, 168, 154, 0.16);
-
-      --status-ok: #5EC290;
-      --status-ok-soft: rgba(94, 194, 144, 0.16);
-      --status-warn: #E5A94C;
-      --status-warn-soft: rgba(229, 169, 76, 0.16);
-      --status-danger: #F07167;
-      --status-danger-soft: rgba(240, 113, 103, 0.16);
-
-      --border-hairline: #2F2D29;
-      --border-strong: #46433D;
-
-      --hero-gradient: linear-gradient(135deg, rgba(217, 123, 86, 0.12) 0%, rgba(117, 168, 154, 0.08) 100%);
-      --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.35), 0 12px 28px rgba(0, 0, 0, 0.25);
     }
 
     *, *::before, *::after {
@@ -108,6 +63,8 @@
 
     html {
       scroll-behavior: smooth;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
     }
 
     body {
@@ -117,10 +74,23 @@
       color: var(--text-primary);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
     }
 
     .tabular {
       font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .icon {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      display: inline-block;
     }
 
     /* =====================================================================
@@ -131,14 +101,14 @@
       top: 0;
       z-index: 60;
       background: var(--bg-studio);
-      color: #F3EFE8;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 8px 14px;
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 8px 12px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+      max-width: 100%;
     }
 
     .studio-brand {
@@ -146,10 +116,13 @@
       align-items: center;
       gap: 8px;
       font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #F3EFE8;
+      color: var(--text-primary);
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
       white-space: nowrap;
     }
 
@@ -163,46 +136,47 @@
 
     .studio-group {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 4px;
-      background: rgba(255, 255, 255, 0.06);
+      gap: 3px;
+      background: rgba(255, 255, 255, 0.04);
       padding: 3px;
-      border-radius: var(--radius-pill);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      flex-shrink: 0;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-hairline);
+      max-width: 100%;
     }
 
     .studio-group-label {
       font-family: var(--font-mono);
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: #B4ACA0;
-      padding: 0 8px;
+      color: var(--text-muted);
+      padding: 0 7px;
     }
 
     .studio-tab {
       border: 0;
       background: transparent;
-      color: #D8D2C7;
+      color: var(--text-secondary);
       font-family: var(--font-sans);
-      font-size: 0.72rem;
+      font-size: 0.73rem;
       font-weight: 500;
       padding: 5px 8px;
-      border-radius: var(--radius-pill);
+      border-radius: var(--radius-sm);
       cursor: pointer;
       white-space: nowrap;
       transition: background 0.15s ease, color 0.15s ease;
     }
 
     .studio-tab:hover {
-      background: rgba(255, 255, 255, 0.12);
-      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
     }
 
     .studio-tab[aria-selected="true"] {
-      background: #D97B56;
-      color: #141413;
+      background: var(--accent-primary);
+      color: #09090B;
       font-weight: 600;
     }
 
@@ -214,34 +188,38 @@
     }
 
     .studio-pill {
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(255, 255, 255, 0.08);
-      color: #F3EFE8;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
       font-family: var(--font-mono);
       font-size: 0.7rem;
       padding: 6px 10px;
-      border-radius: var(--radius-pill);
+      border-radius: var(--radius-sm);
       cursor: pointer;
       white-space: nowrap;
     }
 
     .studio-pill:hover {
-      background: rgba(255, 255, 255, 0.16);
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
     }
 
     /* =====================================================================
        SIMULATED STAGE & DEVICE FRAME
        ===================================================================== */
     .stage {
-      padding: 18px 12px 48px;
+      padding: 16px 10px 48px;
       display: flex;
       justify-content: center;
       align-items: flex-start;
       min-height: calc(100vh - 54px);
+      width: 100%;
+      overflow-x: hidden;
     }
 
     .device-frame {
       width: 100%;
+      min-width: 0;
       background: var(--bg-canvas);
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-lg);
@@ -250,14 +228,16 @@
       transition: max-width 0.2s ease;
     }
 
-    .device-frame.desktop {
-      max-width: 1120px;
+    @media (min-width: 768px) {
+      .device-frame.desktop {
+        max-width: 1120px;
+      }
     }
 
     .device-frame.mobile {
       max-width: 396px;
-      border: 8px solid #2A2825;
-      border-radius: 28px;
+      border: 6px solid #222226;
+      border-radius: 24px;
     }
 
     /* =====================================================================
@@ -268,8 +248,8 @@
       top: 0;
       z-index: 20;
       background: var(--bg-surface-glass);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-hairline);
     }
 
@@ -285,7 +265,7 @@
     .brand-lockup {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       min-width: 0;
       color: var(--text-primary);
       text-decoration: none;
@@ -293,25 +273,29 @@
     }
 
     .brand-name {
+      font-family: var(--font-display);
       font-weight: 600;
-      font-size: 0.9rem;
-      letter-spacing: -0.01em;
+      font-size: 0.92rem;
+      letter-spacing: -0.02em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .device-frame.mobile .brand-sub {
-      display: none;
-    }
-
     .brand-sub {
+      display: none;
       font-family: var(--font-mono);
       font-size: 0.68rem;
       color: var(--text-muted);
-      letter-spacing: 0.04em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       white-space: nowrap;
+    }
+
+    @media (min-width: 768px) {
+      .device-frame.desktop .brand-sub {
+        display: inline;
+      }
     }
 
     .header-cta {
@@ -320,9 +304,9 @@
       gap: 6px;
       min-height: 36px;
       padding: 6px 12px;
-      border-radius: var(--radius-pill);
+      border-radius: var(--radius-sm);
       background: var(--accent-primary);
-      color: #FFFFFF;
+      color: #09090B;
       border: 0;
       font-family: var(--font-sans);
       font-size: 0.78rem;
@@ -339,11 +323,13 @@
     .app-tablist {
       display: flex;
       align-items: stretch;
-      gap: 4px;
-      padding: 0 12px;
+      justify-content: space-between;
+      gap: 2px;
+      padding: 0 10px;
       border-top: 1px solid var(--border-hairline);
       overflow-x: auto;
       scrollbar-width: none;
+      max-width: 100%;
     }
 
     .app-tablist::-webkit-scrollbar {
@@ -355,14 +341,26 @@
       background: transparent;
       color: var(--text-secondary);
       font-family: var(--font-sans);
-      font-size: 0.82rem;
+      font-size: 0.76rem;
       font-weight: 500;
-      padding: 10px 10px 9px;
+      padding: 10px 7px 9px;
       min-height: 44px;
-      border-bottom: 3px solid transparent;
+      border-bottom: 2px solid transparent;
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
+    }
+
+    @media (min-width: 768px) {
+      .device-frame.desktop .app-tablist {
+        justify-content: flex-start;
+        gap: 6px;
+        padding: 0 16px;
+      }
+      .device-frame.desktop .app-tab {
+        font-size: 0.84rem;
+        padding: 10px 12px 9px;
+      }
     }
 
     .app-tab:hover {
@@ -376,15 +374,22 @@
     }
 
     .app-main {
-      padding: 20px 18px 36px;
+      padding: 20px 14px 36px;
       display: flex;
       flex-direction: column;
       gap: 28px;
+      min-width: 0;
     }
 
-    .device-frame.desktop .app-main {
-      padding: 28px 32px 44px;
-      gap: 36px;
+    .app-main > * {
+      min-width: 0;
+    }
+
+    @media (min-width: 768px) {
+      .device-frame.desktop .app-main {
+        padding: 28px 32px 48px;
+        gap: 40px;
+      }
     }
 
     /* =====================================================================
@@ -392,9 +397,9 @@
        ===================================================================== */
     .eyebrow {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 500;
-      letter-spacing: 0.10em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--accent-primary);
     }
@@ -405,38 +410,48 @@
 
     .display-hero {
       font-family: var(--font-display);
-      font-size: clamp(1.75rem, 6.5vw, 2.25rem);
-      font-weight: 400;
+      font-size: clamp(1.6rem, 5.5vw, 2.15rem);
+      font-weight: 500;
       line-height: 1.08;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.03em;
       margin: 6px 0 12px;
       color: var(--text-primary);
-      overflow-wrap: anywhere;
     }
 
-    .device-frame.desktop .display-hero {
-      font-size: 3.35rem;
+    .hero-email-inline {
+      display: block;
+      font-size: clamp(1.02rem, 4.3vw, 1.5rem);
+      color: var(--accent-primary);
+      letter-spacing: -0.02em;
+      margin-top: 4px;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 768px) {
+      .device-frame.desktop .display-hero {
+        font-size: 3.1rem;
+      }
+      .device-frame.desktop .hero-email-inline {
+        display: inline;
+        font-size: inherit;
+        margin-top: 0;
+      }
     }
 
     .display-h2 {
       font-family: var(--font-display);
-      font-size: 1.75rem;
-      font-weight: 400;
-      line-height: 1.12;
-      letter-spacing: -0.015em;
+      font-size: 1.45rem;
+      font-weight: 500;
+      line-height: 1.14;
+      letter-spacing: -0.025em;
       margin: 4px 0 8px;
       color: var(--text-primary);
-      overflow-wrap: anywhere;
     }
 
-    .device-frame.desktop .display-h2 {
-      font-size: 2.3rem;
-    }
-
-    .display-hero em,
-    .display-h2 em {
-      font-style: italic;
-      color: var(--accent-primary);
+    @media (min-width: 768px) {
+      .device-frame.desktop .display-h2 {
+        font-size: 2.05rem;
+      }
     }
 
     .hairline {
@@ -451,8 +466,8 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
+      padding: 3px 9px;
+      border-radius: var(--radius-sm);
       background: var(--bg-surface-alt);
       border: 1px solid var(--border-strong);
       color: var(--text-primary);
@@ -466,8 +481,8 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 4px 9px;
-      border-radius: var(--radius-pill);
+      padding: 3px 9px;
+      border-radius: var(--radius-sm);
       font-family: var(--font-mono);
       font-size: 0.68rem;
       font-weight: 600;
@@ -477,56 +492,57 @@
     .segment-pill.home {
       background: var(--accent-primary-soft);
       color: var(--accent-primary);
-      border: 1px solid rgba(166, 75, 42, 0.28);
+      border: 1px solid rgba(212, 132, 90, 0.32);
     }
 
     .segment-pill.office {
       background: var(--accent-secondary-soft);
       color: var(--accent-secondary);
-      border: 1px solid rgba(47, 82, 73, 0.28);
+      border: 1px solid rgba(127, 168, 155, 0.32);
     }
 
     .status-cue {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 11px;
+      gap: 8px;
+      padding: 8px 12px;
       border-radius: var(--radius-sm);
-      font-size: 0.8rem;
-      font-weight: 600;
+      font-size: 0.82rem;
+      font-weight: 500;
     }
 
     .status-cue.ok {
       background: var(--status-ok-soft);
       color: var(--status-ok);
-      border: 1px solid var(--status-ok);
+      border: 1px solid rgba(74, 222, 128, 0.4);
     }
 
     .status-cue.warn {
       background: var(--status-warn-soft);
       color: var(--status-warn);
-      border: 1px solid var(--status-warn);
+      border: 1px solid rgba(251, 191, 36, 0.4);
     }
 
     .status-cue.danger {
       background: var(--status-danger-soft);
       color: var(--status-danger);
-      border: 1px solid var(--status-danger);
+      border: 1px solid rgba(248, 113, 113, 0.4);
     }
 
     .spec-tile {
       background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
 
     .spec-num {
       font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.72rem;
+      font-weight: 500;
       color: var(--accent-primary);
-      margin-bottom: 4px;
+      letter-spacing: 0.04em;
     }
 
     .email-chip {
@@ -535,7 +551,7 @@
       gap: 8px;
       min-height: 44px;
       padding: 8px 14px;
-      border-radius: var(--radius-pill);
+      border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
       background: var(--bg-surface);
       color: var(--text-primary);
@@ -551,7 +567,7 @@
     }
 
     /* =====================================================================
-       DS2 CONTROLS & COMPOSITE COMPONENTS
+       DS2 EDITORIAL MEDIA, HAIRLINE GRIDS & INTERACTIVE CONTROLS
        ===================================================================== */
     .btn {
       display: inline-flex;
@@ -562,7 +578,7 @@
       padding: 10px 18px;
       border-radius: var(--radius-sm);
       font-family: var(--font-sans);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
       border: 1px solid transparent;
@@ -572,7 +588,7 @@
 
     .btn-primary {
       background: var(--accent-primary);
-      color: #FFFFFF;
+      color: #09090B;
     }
 
     .btn-primary:hover:not(:disabled) {
@@ -580,105 +596,180 @@
     }
 
     .btn-secondary {
-      background: var(--bg-surface);
+      background: var(--bg-surface-alt);
       color: var(--text-primary);
       border-color: var(--border-strong);
     }
 
     .btn-secondary:hover:not(:disabled) {
       border-color: var(--text-primary);
-      background: var(--bg-surface-alt);
     }
 
     .btn-action {
-      background: var(--accent-primary-soft);
+      background: transparent;
       color: var(--accent-primary);
-      border-color: rgba(166, 75, 42, 0.28);
+      border-color: var(--border-hairline);
+      justify-content: space-between;
+      padding: 10px 14px;
     }
 
     .btn-action:hover:not(:disabled) {
-      background: var(--accent-primary);
-      color: #FFFFFF;
+      border-color: var(--accent-primary);
+      background: var(--accent-primary-soft);
     }
 
     .btn-sm {
       min-height: 36px;
       padding: 6px 12px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
     }
 
     .btn:disabled {
-      opacity: 0.48;
+      opacity: 0.45;
       cursor: not-allowed;
     }
 
-    .hero-band {
-      background: var(--hero-gradient);
-      border: 1px solid var(--border-hairline);
+    /* Photographic Hero & Banners */
+    .media-hero {
+      position: relative;
       border-radius: var(--radius-lg);
-      padding: 22px 18px;
-    }
-
-    .device-frame.desktop .hero-band {
-      padding: 36px 32px;
-    }
-
-    .lead-copy {
-      color: var(--text-secondary);
-      font-size: 0.96rem;
-      max-width: 64ch;
-      margin: 0 0 18px;
-    }
-
-    .btn-row {
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+      min-height: 390px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
+      align-items: flex-end;
+      background: var(--bg-surface);
+    }
+
+    .media-hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .media-hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: var(--scrim-hero);
+    }
+
+    .media-hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 24px 20px;
+      width: 100%;
+      max-width: 780px;
+    }
+
+    @media (min-width: 768px) {
+      .device-frame.desktop .media-hero {
+        min-height: 460px;
+      }
+      .device-frame.desktop .media-hero-content {
+        padding: 36px 36px 32px;
+      }
+    }
+
+    .media-banner {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+      aspect-ratio: 16 / 9;
+      max-height: 310px;
+      width: 100%;
+      background: var(--bg-surface);
+    }
+
+    .media-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .media-banner-scrim {
+      position: absolute;
+      inset: 0;
+      background: var(--scrim-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 18px 20px;
+    }
+
+    .photo-card {
+      position: relative;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: flex-end;
+      background: var(--bg-surface);
+    }
+
+    .photo-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-card-overlay {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 18px;
+      background: var(--scrim-card);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Architectural Hairline Grid */
+    .hairline-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1px;
+      background: var(--border-hairline);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
     }
 
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 14px;
+      gap: 16px;
     }
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
+    @media (min-width: 768px) {
+      .device-frame.desktop .hairline-grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .device-frame.desktop .hairline-grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .device-frame.desktop .hairline-grid-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .device-frame.desktop .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
-    .grid-4 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    .device-frame.desktop .grid-2 {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .device-frame.desktop .grid-3 {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .device-frame.desktop .grid-4 {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
-    .card {
+    .service-cell {
       background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-md);
-      padding: 18px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      box-shadow: var(--shadow-card);
     }
 
-    .card-top {
+    .cell-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -686,15 +777,17 @@
       flex-wrap: wrap;
     }
 
-    .card-title {
+    .cell-title {
       margin: 0;
+      font-family: var(--font-display);
       font-size: 1.04rem;
       font-weight: 600;
       line-height: 1.3;
+      letter-spacing: -0.015em;
       color: var(--text-primary);
     }
 
-    .card-body {
+    .cell-body {
       margin: 0;
       font-size: 0.9rem;
       color: var(--text-secondary);
@@ -712,13 +805,37 @@
       align-self: flex-start;
     }
 
+    .lead-copy {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      max-width: 62ch;
+      margin: 0 0 18px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .panel-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
     .callout-band {
       background: var(--bg-surface-alt);
-      border-left: 3px solid var(--accent-secondary);
+      border-left: 2px solid var(--accent-primary);
       border-top: 1px solid var(--border-hairline);
       border-right: 1px solid var(--border-hairline);
       border-bottom: 1px solid var(--border-hairline);
-      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
       padding: 14px 16px;
       font-size: 0.9rem;
       color: var(--text-secondary);
@@ -736,12 +853,12 @@
       gap: 6px;
       min-height: 44px;
       padding: 8px 14px;
-      border-radius: var(--radius-pill);
+      border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
       background: var(--bg-surface);
       color: var(--text-primary);
       font-size: 0.84rem;
-      font-weight: 600;
+      font-weight: 500;
       cursor: pointer;
     }
 
@@ -778,7 +895,7 @@
     table.matrix th {
       background: var(--bg-surface-alt);
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--text-secondary);
@@ -798,7 +915,7 @@
     .faq-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     details.faq-item {
@@ -817,7 +934,7 @@
       min-height: 48px;
       padding: 12px 0;
       font-weight: 600;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       cursor: pointer;
       color: var(--text-primary);
     }
@@ -829,7 +946,7 @@
     details.faq-item summary::after {
       content: '+';
       font-family: var(--font-mono);
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       color: var(--accent-primary);
       flex-shrink: 0;
     }
@@ -839,11 +956,10 @@
     }
 
     details.faq-item .faq-answer {
-      padding: 0 0 14px;
+      padding: 12px 0 14px;
       color: var(--text-secondary);
       font-size: 0.9rem;
       border-top: 1px solid var(--border-hairline);
-      padding-top: 12px;
     }
 
     /* Scope Composer */
@@ -851,11 +967,18 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 18px;
+      min-width: 0;
     }
 
-    .device-frame.desktop .composer-grid {
-      grid-template-columns: 1.15fr 0.85fr;
-      align-items: start;
+    .composer-grid > * {
+      min-width: 0;
+    }
+
+    @media (min-width: 768px) {
+      .device-frame.desktop .composer-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: start;
+      }
     }
 
     .field-group {
@@ -874,7 +997,7 @@
 
     .field-label {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -893,9 +1016,9 @@
       gap: 6px;
       min-height: 44px;
       padding: 8px 13px;
-      border-radius: var(--radius-pill);
+      border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
-      background: var(--bg-surface);
+      background: var(--bg-surface-alt);
       color: var(--text-primary);
       font-family: var(--font-sans);
       font-size: 0.83rem;
@@ -906,39 +1029,70 @@
     .chip-btn[aria-pressed="true"] {
       background: var(--accent-primary);
       border-color: var(--accent-primary);
-      color: #FFFFFF;
+      color: #09090B;
       font-weight: 600;
     }
 
     .chip-btn.office-active[aria-pressed="true"] {
       background: var(--accent-secondary);
       border-color: var(--accent-secondary);
-      color: #FFFFFF;
+      color: #09090B;
     }
 
     .input,
-    .select,
     .textarea {
       width: 100%;
       min-height: 44px;
       padding: 10px 12px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
-      background: var(--bg-surface);
+      background: var(--bg-canvas);
       color: var(--text-primary);
       font-family: var(--font-sans);
       font-size: 0.9rem;
     }
 
     .textarea {
-      min-height: 100px;
+      min-height: 104px;
       resize: vertical;
     }
 
     .draft-box {
-      background: var(--bg-surface-alt);
+      background: var(--bg-surface);
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .draft-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      border-bottom: 1px solid var(--border-hairline);
+      overflow: hidden;
+    }
+
+    .draft-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .draft-media-caption {
+      position: absolute;
+      inset: 0;
+      background: var(--scrim-card);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 12px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-primary);
+    }
+
+    .draft-inner {
       padding: 16px;
       display: flex;
       flex-direction: column;
@@ -949,7 +1103,7 @@
       margin: 0;
       padding: 12px;
       border-radius: var(--radius-sm);
-      background: var(--bg-surface);
+      background: var(--bg-canvas);
       border: 1px solid var(--border-hairline);
       font-family: var(--font-mono);
       font-size: 0.78rem;
@@ -974,7 +1128,7 @@
     }
 
     .swatch-color {
-      height: 48px;
+      height: 46px;
       border-bottom: 1px solid var(--border-hairline);
     }
 
@@ -1010,8 +1164,8 @@
     }
 
     dialog::backdrop {
-      background: rgba(20, 20, 19, 0.6);
-      backdrop-filter: blur(3px);
+      background: rgba(5, 5, 6, 0.72);
+      backdrop-filter: blur(4px);
     }
 
     .toast {
@@ -1020,11 +1174,11 @@
       left: 50%;
       transform: translateX(-50%) translateY(16px);
       z-index: 90;
-      background: #171614;
-      color: #F3EFE8;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: var(--bg-surface-alt);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
       padding: 10px 16px;
-      border-radius: var(--radius-pill);
+      border-radius: var(--radius-sm);
       font-size: 0.84rem;
       font-weight: 500;
       opacity: 0;
@@ -1041,8 +1195,8 @@
 
     .app-footer {
       border-top: 1px solid var(--border-hairline);
-      padding: 18px;
-      background: var(--bg-surface-alt);
+      padding: 18px 20px;
+      background: var(--bg-surface);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -1057,10 +1211,10 @@
   <header class="studio-bar" aria-label="Storyboard studio controls">
     <div class="studio-brand">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <rect x="2" y="2" width="20" height="20" rx="5" stroke="#D97B56" stroke-width="1.8" />
-        <path d="M7 15V9M12 17V7M17 14V10" stroke="#F3EFE8" stroke-width="2" stroke-linecap="round" />
+        <rect x="2" y="2" width="20" height="20" rx="4" stroke="#D4845A" stroke-width="1.8" />
+        <path d="M7 15V9M12 17V7M17 14V10" stroke="#F4F4F5" stroke-width="2" stroke-linecap="round" />
       </svg>
-      <span>ACOUSTIC ENVIRONMENTS · STORYBOARD</span>
+      <span>ACOUSTIC ENVIRONMENTS / STORYBOARD</span>
     </div>
 
     <div class="studio-tabs-wrap" role="tablist" aria-label="Storyboard views" id="studio-tablist">
@@ -1068,9 +1222,9 @@
         <span class="studio-group-label">Pages</span>
         <button class="studio-tab" role="tab" data-action="set-view" data-view="P1" aria-selected="true">P1 Overview</button>
         <button class="studio-tab" role="tab" data-action="set-view" data-view="P2" aria-selected="false">P2 Home</button>
-        <button class="studio-tab" role="tab" data-action="set-view" data-view="P3" aria-selected="false">P3 Light Office</button>
+        <button class="studio-tab" role="tab" data-action="set-view" data-view="P3" aria-selected="false">P3 Office</button>
         <button class="studio-tab" role="tab" data-action="set-view" data-view="P4" aria-selected="false">P4 Service Areas</button>
-        <button class="studio-tab" role="tab" data-action="set-view" data-view="P5" aria-selected="false">P5 Inquiry CTA</button>
+        <button class="studio-tab" role="tab" data-action="set-view" data-view="P5" aria-selected="false">P5 Inquiry</button>
       </div>
       <div class="studio-group">
         <span class="studio-group-label">System</span>
@@ -1083,7 +1237,6 @@
     <div class="studio-actions">
       <button class="studio-pill" id="scenario-btn" data-action="cycle-scenario">Scenario: Scottsdale Home</button>
       <button class="studio-pill" id="viewport-btn" data-action="toggle-viewport">Viewport: Desktop (1120px)</button>
-      <button class="studio-pill" id="theme-btn" data-action="toggle-theme">Theme: Light</button>
     </div>
   </header>
 
@@ -1099,7 +1252,7 @@
       <button class="btn btn-secondary btn-sm" data-action="close-dialog" type="button">Close</button>
     </div>
     <p style="margin:0 0 10px;font-size:0.88rem;color:var(--text-secondary);">
-      Send to <strong>info@acousticenvironments.com</strong>. Select and copy the complete Scope Brief below:
+      Recipient: <strong>info@acousticenvironments.com</strong>. Select and copy the Scope Brief below:
     </p>
     <textarea id="manual-copy-text" class="textarea" style="min-height:190px;font-family:var(--font-mono);font-size:0.78rem;" readonly></textarea>
     <div class="btn-row" style="margin-top:12px;justify-content:flex-end;">
@@ -1118,7 +1271,7 @@
 
     function getSpaceLabel(space) {
       if (space === 'home') return 'Home';
-      if (space === 'light-office') return 'Light Office';
+      if (space === 'office') return 'Office';
       return 'Unselected';
     }
 
@@ -1138,7 +1291,7 @@
         missing,
         message: missing.length === 0
           ? ''
-          : '⚠ Select a space type (Home or Light Office) and a Service Corridor before sending.'
+          : 'Select a space type (Home or Office) and a Service Corridor before sending.'
       };
     }
 
@@ -1160,7 +1313,9 @@
       ].filter(function (line) { return line !== null; });
 
       const cleanNote = (brief.note || '').trim();
-      const fullNoteBlock = cleanNote ? `Project Notes:\n${cleanNote}\n` : 'Project Notes:\n(None added — please reply to schedule a Site Walk.)\n';
+      const fullNoteBlock = cleanNote
+        ? `Project Notes:\n${cleanNote}\n`
+        : 'Project Notes:\n(None added — please reply to schedule a Site Walk.)\n';
       const footer = '\nSent via acousticenvironments.com Scope Brief';
       const fullBody = headerLines.join('\n') + fullNoteBlock + footer;
 
@@ -1168,7 +1323,7 @@
       let truncated = false;
       if (fullBody.length > MAX_MAILTO_BODY_CHARS) {
         truncated = true;
-        const suffix = '\n... [truncated for email link — use Copy Summary for full note]' + footer;
+        const suffix = '\n... [truncated for email link — use Copy Email & Brief for full note]' + footer;
         const budget = Math.max(40, MAX_MAILTO_BODY_CHARS - headerLines.join('\n').length - suffix.length - 16);
         const trimmedNote = cleanNote.slice(0, budget).trimEnd();
         mailtoBody = headerLines.join('\n') + `Project Notes:\n${trimmedNote}` + suffix;
@@ -1208,112 +1363,121 @@
     /* =====================================================================
        SECTION 2: AUTHENTIC SEED DATA & SCENARIOS
        ===================================================================== */
+    const IMAGES = {
+      hero: 'assets/images/hero-desert-architecture.jpg',
+      home: 'assets/images/type-home.jpg',
+      office: 'assets/images/type-office.jpg',
+      scottsdale: 'assets/images/scenario-scottsdale-home.jpg',
+      glendale: 'assets/images/scenario-glendale-office.jpg',
+      rack: 'assets/images/craft-rack-cabling.jpg'
+    };
+
     const CORE_PILLARS = [
-      { id: '01', title: 'Structured Cabling & Wi-Fi', tag: 'Cat6A · Fiber · UniFi', copy: 'Concealed drops and ceiling access points engineered to overcome stucco and block walls.' },
-      { id: '02', title: 'Home Audio & Room Acoustics', tag: 'Architectural · Patio · Acoustic', copy: 'Multi-room sound, media rooms, and reflection control without oversized estate markups.' },
-      { id: '03', title: 'Light Office & Conference AV', tag: 'Zoom · Teams · Rack Cleanup', copy: 'Reliable conference rooms, labeled patch panels, and HIPAA-friendly speech masking.' },
-      { id: '04', title: 'Cameras, Access & Shading', tag: 'PoE Cameras · Intercoms · Solar', copy: 'Clean perimeter cameras, entry intercoms, and motorized shading for desert sun control.' }
+      { id: '01', title: 'Structured Cabling & Wi-Fi', tag: 'Cat6A / Fiber / UniFi', copy: 'Concealed drops and ceiling access points wired to handle stucco and CMU block walls.' },
+      { id: '02', title: 'Home Audio & Room Acoustics', tag: 'In-Ceiling / Patio / Acoustic', copy: 'Multi-room sound, media rooms, and reflection control without estate minimums.' },
+      { id: '03', title: 'Office & Conference AV', tag: 'Zoom / Teams / Rack Cleanup', copy: 'Conference rooms, labeled patch panels, and clinical speech-privacy masking.' },
+      { id: '04', title: 'Cameras, Access & Shading', tag: 'PoE Cameras / Intercoms / Solar', copy: 'Hardwired perimeter cameras, suite intercoms, and motorized sun-control shades.' }
     ];
 
     const HOME_SERVICES = [
       {
         id: 'home-cabling',
         space: 'home',
-        eyebrow: '01 · BACKBONE',
+        eyebrow: '01',
         title: 'Structured Cabling & Clean Media Panels',
-        spec: 'Cat6A / Fiber · Labeled Handoff',
-        copy: 'Concealed Cat6A and fiber runs terminated cleanly inside a recessed Media Panel for rock-solid rooms and TVs.'
+        spec: 'Cat6A / Fiber / Labeled Handoff',
+        copy: 'Concealed Cat6A and fiber runs terminated neatly inside a recessed Media Panel.'
       },
       {
         id: 'home-wifi',
         space: 'home',
-        eyebrow: '02 · COVERAGE',
+        eyebrow: '02',
         title: 'Whole-Home Wi-Fi & Desert-Wall Networking',
-        spec: 'Hardwired APs · Stucco & Block',
-        copy: 'Ceiling- and wall-mounted wireless access points fed by hardwired Ethernet so calls never drop behind stucco lath.'
+        spec: 'Hardwired APs / Stucco & Block',
+        copy: 'Ceiling and wall access points fed by hardwired Ethernet to eliminate stucco dead zones.'
       },
       {
         id: 'home-audio',
         space: 'home',
-        eyebrow: '03 · AUDIO & PATIO',
+        eyebrow: '03',
         title: 'Home Audio, Media Rooms & Outdoor Patio Sound',
-        spec: 'Sonos · In-Ceiling · UV-Rated Patio',
-        copy: 'Balanced indoor listening zones, clean media rooms, and heat-ready patio speakers built for Valley evenings.'
+        spec: 'Sonos / In-Ceiling / Patio Rated',
+        copy: 'Balanced indoor listening zones, clean media rooms, and heat-rated patio speakers.'
       },
       {
         id: 'home-acoustics',
         space: 'home',
-        eyebrow: '04 · ACOUSTICS',
+        eyebrow: '04',
         title: 'Room Acoustics & Sound Control',
         spec: 'Reflection & Echo Control',
-        copy: 'Architectural acoustic treatment for high-ceiling great rooms, dedicated listening spaces, and home offices.'
+        copy: 'Architectural acoustic treatment for high-ceiling great rooms, listening spaces, and studies.'
       },
       {
         id: 'home-shades',
         space: 'home',
-        eyebrow: '05 · COMFORT',
+        eyebrow: '05',
         title: 'Motorized Shading & Smart Lighting Control',
         spec: 'Low-Voltage Solar & Dimming',
-        copy: 'Automated solar shades and calm lighting scenes that cut west-facing Arizona afternoon heat and glare.'
+        copy: 'Automated solar shades and lighting scenes that reduce west-facing afternoon glare and heat.'
       },
       {
         id: 'home-security',
         space: 'home',
-        eyebrow: '06 · SECURITY',
+        eyebrow: '06',
         title: 'IP Security Cameras & Door Intercoms',
-        spec: 'Local PoE · Open Ecosystem',
-        copy: 'Hardwired PoE perimeter cameras and entry intercoms with clean exterior mounting and zero cloud lock-in.'
+        spec: 'Local PoE / Open Ecosystem',
+        copy: 'Hardwired PoE perimeter cameras and entry intercoms with local storage and no cloud lock-in.'
       }
     ];
 
     const OFFICE_SERVICES = [
       {
         id: 'office-av',
-        space: 'light-office',
-        eyebrow: '01 · COLLABORATION',
+        space: 'office',
+        eyebrow: '01',
         title: 'Conference Room & Huddle AV',
         spec: 'Zoom / Microsoft Teams Ready',
-        copy: 'Single-cable display, camera, and ceiling/table mic setups so small teams start meetings on time without IT tickets.'
+        copy: 'Single-cable display, camera, and ceiling microphone systems ready for daily meetings.'
       },
       {
         id: 'office-cabling',
-        space: 'light-office',
-        eyebrow: '02 · INFRASTRUCTURE',
+        space: 'office',
+        eyebrow: '02',
         title: 'Office Structured Cabling & Workstation Drops',
-        spec: 'Cat6A · Tested & Labeled',
-        copy: 'Neatly routed Cat6A drops for desks, printers, VoIP phones, and point-of-sale counters during suite buildouts.'
+        spec: 'Cat6A / Tested & Labeled',
+        copy: 'Concealed Cat6A runs for desks, printers, VoIP phones, and front-desk counters.'
       },
       {
         id: 'office-rack',
-        space: 'light-office',
-        eyebrow: '03 · REMEDIATION',
+        space: 'office',
+        eyebrow: '03',
         title: 'Network Rack & Patch Panel Remediation',
-        spec: 'Airflow · Patch Cleanup · Map',
-        copy: 'Untangle legacy wall closets, re-terminate messy runs, manage summer airflow, and deliver a Labeled Handoff.'
+        spec: 'Airflow / Patch Cleanup / Map',
+        copy: 'Untangle legacy closets, re-terminate failing runs, improve cooling, and document every port.'
       },
       {
         id: 'office-masking',
-        space: 'light-office',
-        eyebrow: '04 · PRIVACY',
+        space: 'office',
+        eyebrow: '04',
         title: 'Acoustic Panels & Speech-Privacy Masking',
-        spec: 'Medical · Legal · CPA Privacy',
-        copy: 'Room Acoustics and targeted Speech-Privacy Masking so exam rooms, offices, and lobbies stay calm and confidential.'
+        spec: 'Medical / Legal / CPA Privacy',
+        copy: 'Room Acoustics and Speech-Privacy Masking so exam rooms and offices stay confidential.'
       },
       {
         id: 'office-wifi',
-        space: 'light-office',
-        eyebrow: '05 · WIRELESS',
+        space: 'office',
+        eyebrow: '05',
         title: 'Commercial Wi-Fi & Guest Network Segmentation',
-        spec: 'Staff / Guest VLANs · UniFi',
-        copy: 'Separate staff, VoIP, and client guest networks with ceiling-mounted access points sized for suite floorplans.'
+        spec: 'Staff & Guest VLANs / UniFi',
+        copy: 'Separate staff, VoIP, and client guest networks with ceiling access points mapped to the suite.'
       },
       {
         id: 'office-access',
-        space: 'light-office',
-        eyebrow: '06 · ENTRY',
+        space: 'office',
+        eyebrow: '06',
         title: 'Access Control, Entry Intercoms & Security Cameras',
-        spec: 'Suite Entry · PoE Cameras',
-        copy: 'Clean reception intercoms, keypad/fob entry, and PoE cameras tailored for single-suite Light Offices.'
+        spec: 'Suite Entry / PoE Cameras',
+        copy: 'Reception intercoms, keypad or fob entry, and PoE cameras sized for single-suite Offices.'
       }
     ];
 
@@ -1322,14 +1486,16 @@
         id: 'scottsdale',
         anchor: 'region-scottsdale',
         name: 'Scottsdale & East Valley',
-        headline: 'Scottsdale, Paradise Valley & East Valley Corridor',
-        summary: 'Architectural low-voltage, stucco-proof Wi-Fi, Room Acoustics, and boutique Light Office AV across East Valley neighborhoods.',
+        headline: 'Scottsdale, Paradise Valley & East Valley',
+        image: IMAGES.scottsdale,
+        imageAlt: 'North Scottsdale travertine patio with soffit outdoor audio at twilight',
+        summary: 'Home and Office low-voltage, stucco-proof networking, and Room Acoustics across East Valley neighborhoods.',
         neighborhoods: [
           { name: 'North Scottsdale', areas: 'DC Ranch, Silverleaf, Grayhawk, Troon' },
           { name: 'Central Scottsdale & Kierland', areas: 'Kierland, Scottsdale Quarter, McCormick Ranch' },
-          { name: 'Old Town Scottsdale', areas: 'Old Town residences, medical & boutique offices' },
-          { name: 'Paradise Valley', areas: 'Custom remodels, patio audio & motorized shading' },
-          { name: 'Arcadia', areas: 'Arcadia Proper, Biltmore border & home offices' },
+          { name: 'Old Town Scottsdale', areas: 'Old Town homes, medical & boutique suites' },
+          { name: 'Paradise Valley', areas: 'Custom remodels, patio audio & motorized shades' },
+          { name: 'Arcadia', areas: 'Arcadia Proper, Biltmore border & executive home offices' },
           { name: 'North Phoenix / Desert Ridge', areas: 'Desert Ridge, Tatum corridor & clinical suites' }
         ]
       },
@@ -1337,11 +1503,13 @@
         id: 'glendale',
         anchor: 'region-glendale',
         name: 'Glendale & West Valley',
-        headline: 'Glendale, Arrowhead & West Valley Corridor',
-        summary: 'Responsive Home networking, media rooms, and Light Office structured cabling across Glendale and the West Valley.',
+        headline: 'Glendale, Arrowhead & West Valley',
+        image: IMAGES.glendale,
+        imageAlt: 'Modern Glendale commercial office hallway with linear acoustic ceiling baffles',
+        summary: 'Responsive Home networking, media rooms, and Office Structured Cabling across Glendale and the West Valley.',
         neighborhoods: [
           { name: 'Glendale', areas: 'Arrowhead Ranch, Westgate, Historic Downtown Glendale' },
-          { name: 'Peoria', areas: 'Vistancia, Fletcher Heights & P83 commercial suites' },
+          { name: 'Peoria', areas: 'Vistancia, Fletcher Heights & P83 office suites' },
           { name: 'Surprise', areas: 'Marley Park, Greer Ranch & local practice offices' },
           { name: 'Sun City / West Valley', areas: 'Sun City, Sun City West & clean retrofits' },
           { name: 'North / West Phoenix', areas: 'Deer Valley, Norterra & Happy Valley corridor' }
@@ -1350,64 +1518,64 @@
     ];
 
     const DIFFERENTIATOR_ROWS = [
-      { criterion: 'Typical Minimums', luxury: '$30k–$150k+ whole-estate', industrial: 'Large warehouse / multi-floor', ae: 'Right-sized Home & Light Office' },
-      { criterion: 'Ecosystem Approach', luxury: 'Proprietary dealer lock-in', industrial: 'Raw cable pull only', ae: 'Open Ecosystem you own' },
-      { criterion: 'Acoustics + Cabling', luxury: 'Theater-focused only', industrial: 'Rarely addresses sound', ae: 'Both Room Acoustics & Cat6A' },
-      { criterion: 'Valley Coverage', luxury: 'Mostly East Valley / PV', industrial: 'Metro commercial hubs', ae: 'Scottsdale ↔ Glendale direct' },
-      { criterion: 'Project Handoff', luxury: 'Managed service contracts', industrial: 'Basic cable cert only', ae: 'Clean, documented Labeled Handoff' }
+      { criterion: 'Typical Minimums', luxury: '$30k–$150k+ whole-estate', industrial: 'Multi-floor / warehouse', ae: 'Right-sized Home & Office' },
+      { criterion: 'Ecosystem', luxury: 'Proprietary dealer lock-in', industrial: 'Raw cable pull only', ae: 'Open Ecosystem you own' },
+      { criterion: 'Acoustics + Cabling', luxury: 'Theater packages only', industrial: 'No acoustic work', ae: 'Both Room Acoustics & Cat6A' },
+      { criterion: 'Valley Coverage', luxury: 'Mostly East Valley / PV', industrial: 'Metro commercial hubs', ae: 'Scottsdale & Glendale direct' },
+      { criterion: 'Handoff', luxury: 'Ongoing service contracts', industrial: 'Basic cable cert only', ae: 'Documented Labeled Handoff' }
     ];
 
     const FAQ_ITEMS = [
       {
-        q: 'Do you serve both Homes and Light Offices in Scottsdale and Glendale?',
-        a: 'Yes. Every neighborhood in our Scottsdale & East Valley and Glendale & West Valley Service Corridors covers both residential Homes and Light Offices (executive suites, clinics, law/CPA offices, and conference rooms).'
+        q: 'Do you serve both Homes and Offices in Scottsdale and Glendale?',
+        a: 'Yes. Every neighborhood in our Scottsdale & East Valley and Glendale & West Valley Service Corridors covers residential Homes and Offices (executive suites, clinics, law/CPA offices, and conference rooms).'
       },
       {
         q: 'Why does Wi-Fi struggle in Arizona stucco and block homes?',
-        a: 'Many Valley homes use stucco over wire mesh lath and concrete masonry (CMU) walls that block wireless signals. We run concealed Cat6A backhauls to ceiling-mounted access points so every room gets full wired-grade speed.'
+        a: 'Many Valley builds use stucco over wire mesh lath and concrete masonry (CMU) block walls that block wireless signals. We run concealed Cat6A backhauls to ceiling access points so rooms get wired-grade speed.'
       },
       {
-        q: 'Is there a large project minimum like luxury Scottsdale showrooms?',
-        a: 'No. We focus on practical, architectural-grade projects—whether that is remediating one messy Network Rack, adding a Zoom conference room, or wiring a full home without proprietary estate lock-in.'
+        q: 'Do you require large project minimums like Scottsdale showrooms?',
+        a: 'No. We take practical, architectural-grade projects, from remediating one Network Rack or building a Zoom room to wiring a full Home without proprietary estate lock-in.'
       },
       {
-        q: 'What if my property is outside Scottsdale or Glendale (e.g., Tempe, Cave Creek, or Chandler)?',
-        a: 'Choose "Other Phoenix Metro" in the Scope Brief composer and list your cross-streets when emailing info@acousticenvironments.com. We schedule adjacent Valley projects regularly.'
+        q: 'What if my property is outside Scottsdale or Glendale?',
+        a: 'Select "Other Phoenix Metro" in the Scope Brief composer and add your cross-streets when emailing info@acousticenvironments.com. We schedule adjacent Valley projects regularly.'
       },
       {
         q: 'What happens after I email info@acousticenvironments.com?',
-        a: 'We review your Scope Brief, confirm neighborhood availability, and coordinate a focused Site Walk to inspect wall construction, cable pathways, and acoustic layout before providing a clear written scope.'
+        a: 'We review your Scope Brief, confirm neighborhood availability, and schedule an on-site Site Walk to inspect wall construction, cable pathways, and acoustics before sending a written scope.'
       }
     ];
 
     const GLOSSARY_TERMS = [
-      { term: 'Home', category: 'Property & Coverage', avoid: ['Residence', 'Residential estate', 'House'], definition: 'A residential property—from a single-family residence or patio remodel to a multi-story desert build—served by Acoustic Environments without mega-estate package minimums.' },
-      { term: 'Light Office', category: 'Property & Coverage', avoid: ['Corporate campus', 'Enterprise commercial', 'Warehouse'], definition: 'A small-to-midsize commercial workspace—such as an executive home office, medical/dental suite, law/CPA practice, or boutique studio—requiring clean infrastructure and collaboration AV.' },
+      { term: 'Home', category: 'Property & Coverage', avoid: ['Residence', 'Residential estate', 'House'], definition: 'A residential property served by Acoustic Environments, from a single-family residence or patio remodel to a multi-story desert build, without mega-estate package minimums.' },
+      { term: 'Office', category: 'Property & Coverage', avoid: ['Light office', 'Corporate campus', 'Enterprise commercial', 'Warehouse'], definition: 'A small-to-midsize commercial workspace, such as an executive home office, medical or dental suite, law or CPA practice, or studio, requiring clean infrastructure and collaboration AV without enterprise-campus overhead.' },
       { term: 'Service Corridor', category: 'Property & Coverage', avoid: ['Territory', 'Branch', 'Sales zone'], definition: 'A primary geographic dispatch region grouping nearby Neighborhoods under one local commitment: Scottsdale & East Valley and Glendale & West Valley.' },
       { term: 'Neighborhood', category: 'Property & Coverage', avoid: ['Sub-zone', 'Locality'], definition: 'A city, master-planned community, or commercial district within a Service Corridor where clients book a Site Walk.' },
-      { term: 'Structured Cabling', category: 'Low-Voltage & Acoustic Craft', avoid: ['Wiring', 'Internet cords', 'Rough-in'], definition: 'Concealed, terminated, tested, and labeled Cat6A copper or fiber-optic runs linking rooms, workstations, access points, and cameras back to a central Media Panel or Network Rack.' },
-      { term: 'Desert-Wall Networking', category: 'Low-Voltage & Acoustic Craft', avoid: ['Basic Wi-Fi', 'Mesh repeater'], definition: 'Hardwired Ethernet backhaul and ceiling- or wall-mounted access points engineered to eliminate dead zones caused by Arizona stucco wire lath and concrete masonry block walls.' },
+      { term: 'Structured Cabling', category: 'Low-Voltage & Acoustic Craft', avoid: ['Wiring', 'Internet cords', 'Rough-in'], definition: 'Concealed, terminated, tested, and labeled Cat6A copper or fiber-optic runs linking rooms, workstations, wireless access points, and cameras back to a central Media Panel or Network Rack.' },
+      { term: 'Desert-Wall Networking', category: 'Low-Voltage & Acoustic Craft', avoid: ['Basic Wi-Fi', 'Mesh repeater'], definition: 'Hardwired Ethernet backhaul and ceiling- or wall-mounted wireless access points engineered to remove dead zones caused by Arizona stucco wire lath and concrete masonry block walls.' },
       { term: 'Media Panel', category: 'Low-Voltage & Acoustic Craft', avoid: ['Telecom box', 'Wall can'], definition: 'A recessed or wall-mounted residential structured wiring enclosure where Home data, coaxial, and intercom lines terminate neatly.' },
-      { term: 'Network Rack', category: 'Low-Voltage & Acoustic Craft', avoid: ['Server closet', 'IT cabinet'], definition: 'A thermally managed, labeled wall-mount or floor-standing equipment frame housing switches, patch panels, amplifiers, and network gear.' },
-      { term: 'Rack Remediation', category: 'Low-Voltage & Acoustic Craft', avoid: ['Cable tidying', 'IT cleanup'], definition: 'Re-terminating, untangling, cooling, documenting, and labeling an existing messy Network Rack or Media Panel so future maintenance is effortless.' },
-      { term: 'Room Acoustics', category: 'Low-Voltage & Acoustic Craft', avoid: ['Soundproofing-only', 'Noise panels'], definition: 'Architectural sound treatment, speaker placement, and reflection control designed to keep media rooms crisp and Light Office meeting rooms intelligible.' },
-      { term: 'Speech-Privacy Masking', category: 'Low-Voltage & Acoustic Craft', avoid: ['White noise machine'], definition: 'Targeted ambient acoustic masking deployed in Light Office hallways, clinics, and consultation rooms so confidential conversations stay private.' },
-      { term: 'Open Ecosystem', category: 'Low-Voltage & Acoustic Craft', avoid: ['Closed automation', 'Proprietary lock-in'], definition: 'Standards-based hardware and network architecture (Cat6A, UniFi-class networking, Sonos, Zoom/Teams USB/IP AV, PoE cameras) that clients own without dealer lock-in.' },
-      { term: 'Scope Brief', category: 'Engagement & Delivery', avoid: ['Lead form', 'Quote ticket', 'CRM entry'], definition: 'A structured pre-consultation summary capturing space type, Service Corridor, optional Neighborhood, service topics, and notes for info@acousticenvironments.com.' },
-      { term: 'Site Walk', category: 'Engagement & Delivery', avoid: ['Sales pitch', 'Showroom demo'], definition: 'An on-site physical walkthrough of a Home or Light Office to inspect wall construction, cable pathways, heat/ventilation, and acoustic conditions prior to installation.' },
-      { term: 'Labeled Handoff', category: 'Engagement & Delivery', avoid: ['Walk-off', 'Basic sign-off'], definition: 'Project completion milestone where every drop, patch port, and Network Rack or Media Panel circuit is tested, clearly labeled, and documented for the client.' }
+      { term: 'Network Rack', category: 'Low-Voltage & Acoustic Craft', avoid: ['Server closet', 'IT cabinet'], definition: 'A thermally managed, labeled wall-mount or floor-standing equipment frame housing switches, patch panels, amplifiers, and network hardware for a Home or Office.' },
+      { term: 'Rack Remediation', category: 'Low-Voltage & Acoustic Craft', avoid: ['Cable tidying', 'IT cleanup'], definition: 'Re-terminating, untangling, cooling, documenting, and labeling an existing messy Network Rack or Media Panel for straightforward future maintenance.' },
+      { term: 'Room Acoustics', category: 'Low-Voltage & Acoustic Craft', avoid: ['Soundproofing-only', 'Noise panels'], definition: 'Architectural sound treatment, speaker placement, and reflection control designed to keep media rooms clear and Office meeting rooms intelligible.' },
+      { term: 'Speech-Privacy Masking', category: 'Low-Voltage & Acoustic Craft', avoid: ['White noise machine'], definition: 'Targeted ambient acoustic masking deployed in Office hallways, clinics, and consultation rooms so confidential conversations stay private.' },
+      { term: 'Open Ecosystem', category: 'Low-Voltage & Acoustic Craft', avoid: ['Closed automation', 'Proprietary lock-in'], definition: 'Standards-based hardware and network architecture (Cat6A, UniFi-class networking, Sonos, Zoom/Teams USB/IP AV, and standard IP cameras) that clients own and expand without proprietary dealer lock-in.' },
+      { term: 'Scope Brief', category: 'Engagement & Delivery', avoid: ['Lead form', 'Quote ticket', 'CRM entry'], definition: 'A structured pre-consultation summary capturing space type (Home or Office), Service Corridor, optional Neighborhood, service topics, and project notes for dispatch to info@acousticenvironments.com.' },
+      { term: 'Site Walk', category: 'Engagement & Delivery', avoid: ['Sales pitch', 'Showroom demo'], definition: 'An on-site physical walkthrough of a Home or Office to inspect wall construction, cable pathways, heat/ventilation, and acoustic conditions before installation.' },
+      { term: 'Labeled Handoff', category: 'Engagement & Delivery', avoid: ['Walk-off', 'Basic sign-off'], definition: 'Project completion milestone where every drop, patch port, and Network Rack or Media Panel circuit is tested, labeled, and documented for the client.' }
     ];
 
     const LONG_EDGE_NOTE = (
       'We are remodeling a 3,400 sq ft single-level stucco home and detached casita office in Scottsdale. ' +
-      'Every exterior and interior wall has wire lath and dense insulation, causing Zoom calls and Sonos zones to drop in the casita and back patio. ' +
-      'We need a complete Site Walk to map concealed Cat6A Structured Cabling from the primary hallway Media Panel out to two ceiling wireless access points, ' +
+      'Exterior and interior walls have wire lath and dense insulation, causing Zoom calls and Sonos zones to drop in the casita and back patio. ' +
+      'We need a Site Walk to map concealed Cat6A Structured Cabling from the primary hallway Media Panel out to two ceiling wireless access points, ' +
       'one hardwired desk jack in the casita, and four PoE perimeter cameras overlooking the driveway and courtyard. ' +
-      'In addition, the great room has 14-foot ceilings with tile flooring and heavy echo during movies and calls, so we want Room Acoustics options ' +
+      'In addition, the great room has 14-foot ceilings with tile flooring and echo during calls, so we want Room Acoustics options ' +
       'paired with two weather-rated patio speakers under the covered ramada and motorized solar shades on the west-facing sliders. ' +
-      'Please include separate estimates for phase 1 (Structured Cabling, Desert-Wall Networking, and Media Panel cleanup) vs phase 2 (patio sound, cameras, and acoustic panels) ' +
-      'so we can schedule before the summer heat peaks. Also note we already own two Sonos Amps and a UniFi gateway, so we strongly prefer an Open Ecosystem Labeled Handoff with port documentation. ' +
-      'Availability for a Site Walk is Tuesday or Thursday mornings after 8:30 AM MST, and our contractor can open attic access panels during the visit so pathways can be verified cleanly.'
+      'Please separate phase 1 (Structured Cabling, Desert-Wall Networking, Media Panel cleanup) from phase 2 (patio sound, cameras, acoustic panels) ' +
+      'so we can schedule before summer heat peaks. We already own two Sonos Amps and a UniFi gateway and want an Open Ecosystem Labeled Handoff with port documentation. ' +
+      'Availability for a Site Walk is Tuesday or Thursday mornings after 8:30 AM MST, and our contractor can open attic access panels during the visit.'
     ).repeat(2);
 
     const SCENARIOS = [
@@ -1432,7 +1600,7 @@
         label: 'Glendale Office',
         view: 'P3',
         brief: {
-          space: 'light-office',
+          space: 'office',
           corridor: 'glendale',
           neighborhood: 'Glendale (Arrowhead Ranch)',
           services: [
@@ -1459,13 +1627,50 @@
     ];
 
     /* =====================================================================
-       SECTION 3: APPLICATION STATE & VIEW RENDERERS
+       SECTION 3: ICONS, STATE & VIEW RENDERERS
        ===================================================================== */
+    function svgIcon(name) {
+      if (name === 'home') {
+        return '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>';
+      }
+      if (name === 'office') {
+        return '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 8h2M13 8h2M9 12h2M13 12h2M10 21v-4h4v4"/></svg>';
+      }
+      if (name === 'mail') {
+        return '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';
+      }
+      if (name === 'check') {
+        return '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>';
+      }
+      if (name === 'alert') {
+        return '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5h.01"/></svg>';
+      }
+      if (name === 'arrow') {
+        return '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+      }
+      return '';
+    }
+
+    function getPreviewImageForBrief(brief) {
+      if (brief.corridor === 'scottsdale' && brief.space === 'home') {
+        return { src: IMAGES.scottsdale, label: 'SCOTTSDALE HOME / PATIO & STUCCO' };
+      }
+      if (brief.corridor === 'glendale' && brief.space === 'office') {
+        return { src: IMAGES.glendale, label: 'GLENDALE OFFICE / SUITE INFRASTRUCTURE' };
+      }
+      if (brief.space === 'home') {
+        return { src: IMAGES.home, label: 'HOME / NETWORKING & ACOUSTICS' };
+      }
+      if (brief.space === 'office') {
+        return { src: IMAGES.office, label: 'OFFICE / AV & SPEECH PRIVACY' };
+      }
+      return { src: IMAGES.rack, label: 'RACK CRAFT / LABELED HANDOFF' };
+    }
+
     const state = {
       activeView: 'P1',
       scenarioIndex: 0,
       viewport: 'desktop',
-      theme: document.documentElement.dataset.theme || 'light',
       brief: JSON.parse(JSON.stringify(SCENARIOS[0].brief)),
       validationAttempted: false,
       lastActionStatus: null,
@@ -1487,7 +1692,7 @@
       const tabs = [
         { id: 'P1', label: 'Overview' },
         { id: 'P2', label: 'Home' },
-        { id: 'P3', label: 'Light Office' },
+        { id: 'P3', label: 'Office' },
         { id: 'P4', label: 'Service Areas' },
         { id: 'P5', label: 'Inquire' }
       ];
@@ -1496,15 +1701,15 @@
         <header class="app-header">
           <div class="app-header-top">
             <a class="brand-lockup" data-action="set-view" data-view="P1">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <rect x="1.5" y="1.5" width="21" height="21" rx="5" stroke="currentColor" stroke-width="1.5" />
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="1.5" y="1.5" width="21" height="21" rx="4" stroke="currentColor" stroke-width="1.5" />
                 <path d="M7 15V9M12 17V7M17 14V10" stroke="var(--accent-primary)" stroke-width="2" stroke-linecap="round" />
               </svg>
               <span class="brand-name">Acoustic Environments</span>
               <span class="brand-sub">Scottsdale · Glendale</span>
             </a>
             <button class="header-cta" data-action="set-view" data-view="P5" type="button">
-              Email Us
+              ${svgIcon('mail')}<span>Email Us</span>
             </button>
           </div>
           <nav class="app-tablist" role="tablist" aria-label="Site navigation">
@@ -1517,19 +1722,19 @@
       `;
     }
 
-    function renderServiceCard(svc) {
+    function renderServiceCell(svc) {
       const isHome = svc.space === 'home';
       return `
-        <article class="card">
-          <div class="card-top">
-            <span class="eyebrow">${escapeHtml(svc.eyebrow)}</span>
-            <span class="segment-pill ${isHome ? 'home' : 'office'}">${isHome ? '◆ Home' : '■ Light Office'}</span>
+        <article class="service-cell">
+          <div class="cell-top">
+            <span class="eyebrow tabular">${escapeHtml(svc.eyebrow)}</span>
+            <span class="segment-pill ${isHome ? 'home' : 'office'}">${svgIcon(isHome ? 'home' : 'office')}${isHome ? 'Home' : 'Office'}</span>
           </div>
-          <h3 class="card-title">${escapeHtml(svc.title)}</h3>
-          <p class="card-body">${escapeHtml(svc.copy)}</p>
+          <h3 class="cell-title">${escapeHtml(svc.title)}</h3>
+          <p class="cell-body">${escapeHtml(svc.copy)}</p>
           <span class="spec-tag">${escapeHtml(svc.spec)}</span>
           <button class="btn btn-action" data-action="prefill-service" data-space="${svc.space}" data-service="${escapeHtml(svc.title)}" type="button">
-            Pre-fill Inquiry →
+            <span>Scope this</span>${svgIcon('arrow')}
           </button>
         </article>
       `;
@@ -1537,87 +1742,96 @@
 
     function renderP1() {
       return `
-        <section class="hero-band">
-          <span class="eyebrow">SCOTTSDALE · GLENDALE · PHOENIX METRO</span>
-          <h1 class="display-hero">Quiet, <em>Reliable</em> Spaces for Homes &amp; Light Offices</h1>
-          <p class="lead-copy">
-            Architectural low-voltage, desert-wall networking, and room acoustics engineered for Arizona homes and boutique workspaces—without luxury estate minimums or enterprise bureaucracy.
-          </p>
-          <div class="btn-row">
-            <button class="btn btn-primary" data-action="set-view" data-view="P5" type="button">Start Scope Brief →</button>
-            <button class="btn btn-secondary" data-action="set-view" data-view="P4" type="button">Scottsdale &amp; Glendale Areas</button>
-            <a class="email-chip" href="mailto:${RECIPIENT_EMAIL}">✉ ${RECIPIENT_EMAIL}</a>
+        <section class="media-hero">
+          <img src="${IMAGES.hero}" alt="Scottsdale desert home courtyard at twilight with recessed lighting and ceiling speakers" />
+          <div class="media-hero-scrim"></div>
+          <div class="media-hero-content">
+            <span class="eyebrow">SCOTTSDALE · GLENDALE · PHOENIX METRO</span>
+            <h1 class="display-hero">Low-voltage and acoustics for Homes and Offices.</h1>
+            <p class="lead-copy">
+              Concealed Cat6A cabling, desert-wall networking, room acoustics, and conference AV across Scottsdale and Glendale, built on an Open Ecosystem you own.
+            </p>
+            <div class="btn-row">
+              <button class="btn btn-primary" data-action="set-view" data-view="P5" type="button">Start Scope Brief</button>
+              <button class="btn btn-secondary" data-action="set-view" data-view="P4" type="button">Service Areas</button>
+              <a class="email-chip" href="mailto:${RECIPIENT_EMAIL}">${svgIcon('mail')}<span>${RECIPIENT_EMAIL}</span></a>
+            </div>
           </div>
         </section>
 
+        <section class="grid-2">
+          <article class="photo-card">
+            <img src="${IMAGES.home}" alt="Dark walnut acoustic slats and recessed ceiling speakers in a Scottsdale living room" />
+            <div class="photo-card-overlay">
+              <span class="segment-pill home" style="align-self:flex-start;">${svgIcon('home')}Home</span>
+              <h2 class="cell-title" style="font-size:1.25rem;">Home Low-Voltage, Wi-Fi &amp; Media</h2>
+              <p class="cell-body" style="flex:none;">Stucco-proof wireless access points, concealed Media Panels, patio audio, and solar shading.</p>
+              <button class="btn btn-secondary btn-sm" style="align-self:flex-start;" data-action="set-view" data-view="P2" type="button">Explore 6 Home Services</button>
+            </div>
+          </article>
+          <article class="photo-card">
+            <img src="${IMAGES.office}" alt="Arizona office conference room with charcoal acoustic panels and clean walnut table" />
+            <div class="photo-card-overlay">
+              <span class="segment-pill office" style="align-self:flex-start;">${svgIcon('office')}Office</span>
+              <h2 class="cell-title" style="font-size:1.25rem;">Office AV, Racks &amp; Privacy</h2>
+              <p class="cell-body" style="flex:none;">Zoom/Teams rooms, Rack Remediation, Speech-Privacy Masking, and workstation Cat6A drops.</p>
+              <button class="btn btn-secondary btn-sm" style="align-self:flex-start;" data-action="set-view" data-view="P3" type="button">Explore 6 Office Services</button>
+            </div>
+          </article>
+        </section>
+
         <section>
-          <span class="eyebrow eyebrow-muted">CORE CAPABILITIES</span>
-          <h2 class="display-h2">Four Disciplines Under One Roof</h2>
-          <div class="grid-4" style="margin-top:12px;">
+          <span class="eyebrow eyebrow-muted">DISCIPLINES</span>
+          <h2 class="display-h2" style="margin-bottom:14px;">Four Areas of Work</h2>
+          <div class="hairline-grid hairline-grid-4">
             ${CORE_PILLARS.map(function (p) {
               return `
                 <div class="spec-tile">
-                  <div class="spec-num tabular">${p.id} · ${escapeHtml(p.tag)}</div>
-                  <h3 class="card-title" style="margin-bottom:6px;">${escapeHtml(p.title)}</h3>
-                  <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);">${escapeHtml(p.copy)}</p>
+                  <div class="spec-num tabular">${p.id} / ${escapeHtml(p.tag)}</div>
+                  <h3 class="cell-title">${escapeHtml(p.title)}</h3>
+                  <p class="cell-body">${escapeHtml(p.copy)}</p>
                 </div>
               `;
             }).join('')}
           </div>
         </section>
 
-        <section class="grid-2">
-          <article class="card">
-            <div class="card-top">
-              <span class="eyebrow">RESIDENTIAL CRAFT</span>
-              <span class="segment-pill home">◆ Home</span>
+        <section class="grid-2" style="align-items:stretch;">
+          <div class="photo-card" style="aspect-ratio:auto;min-height:260px;">
+            <img src="${IMAGES.rack}" alt="Matte-black low-voltage network rack with dressed Cat6A patch cables and port labels" />
+            <div class="photo-card-overlay">
+              <span class="eyebrow">LABELED HANDOFF</span>
+              <h3 class="cell-title">Every cable tested, dressed, and documented.</h3>
             </div>
-            <h3 class="card-title">Home Low-Voltage, Wi-Fi &amp; Media</h3>
-            <p class="card-body">Concealed Cat6A, stucco-proof wireless coverage, patio sound, Room Acoustics, shading, and PoE cameras sized for real Valley homes.</p>
-            <button class="btn btn-secondary" data-action="set-view" data-view="P2" type="button">Explore 6 Home Services →</button>
-          </article>
-          <article class="card">
-            <div class="card-top">
-              <span class="eyebrow">WORKSPACE CRAFT</span>
-              <span class="segment-pill office">■ Light Office</span>
-            </div>
-            <h3 class="card-title">Light Office AV, Racks &amp; Privacy</h3>
-            <p class="card-body">Zoom/Teams conference rooms, Rack Remediation, Speech-Privacy Masking, and labeled Cat6A drops for suites, clinics, and studios.</p>
-            <button class="btn btn-secondary" data-action="set-view" data-view="P3" type="button">Explore 6 Office Services →</button>
-          </article>
-        </section>
-
-        <section>
-          <span class="eyebrow eyebrow-muted">HOW WE WORK</span>
-          <h2 class="display-h2">Three Steps to a <em>Labeled Handoff</em></h2>
-          <div class="grid-3" style="margin-top:12px;">
+          </div>
+          <div class="hairline-grid">
             <div class="spec-tile">
               <div class="spec-num tabular">STEP 01</div>
-              <h3 class="card-title">On-Site Site Walk</h3>
-              <p style="margin:4px 0 0;font-size:0.86rem;color:var(--text-secondary);">Inspect stucco/CMU walls, attic pathways, heat zones, and acoustic reflections before quoting.</p>
+              <h3 class="cell-title">On-Site Site Walk</h3>
+              <p class="cell-body">Inspect stucco or CMU walls, attic pathways, cooling, and room reflections before quoting.</p>
             </div>
             <div class="spec-tile">
               <div class="spec-num tabular">STEP 02</div>
-              <h3 class="card-title">Architectural Install</h3>
-              <p style="margin:4px 0 0;font-size:0.86rem;color:var(--text-secondary);">Concealed Structured Cabling, clean Media Panels or Network Racks, and tuned audio/AV.</p>
+              <h3 class="cell-title">Clean Installation</h3>
+              <p class="cell-body">Concealed Structured Cabling, organized Media Panels or Network Racks, and calibrated audio.</p>
             </div>
             <div class="spec-tile">
               <div class="spec-num tabular">STEP 03</div>
-              <h3 class="card-title">Labeled Handoff</h3>
-              <p style="margin:4px 0 0;font-size:0.86rem;color:var(--text-secondary);">Every drop tested, every port labeled, and zero proprietary lock-in on your Open Ecosystem.</p>
+              <h3 class="cell-title">Labeled Handoff</h3>
+              <p class="cell-body">Port maps, tested runs, and Open Ecosystem hardware without proprietary service contracts.</p>
             </div>
           </div>
         </section>
 
         <section>
           <span class="eyebrow eyebrow-muted">LOCAL COMPARISON</span>
-          <h2 id="diff-heading" class="display-h2">Why Acoustic Environments</h2>
-          <div class="table-scroll" tabindex="0" role="region" aria-labelledby="diff-heading" style="margin-top:12px;">
+          <h2 id="diff-heading" class="display-h2" style="margin-bottom:14px;">How Acoustic Environments Fits the Valley</h2>
+          <div class="table-scroll" tabindex="0" role="region" aria-labelledby="diff-heading">
             <table class="matrix">
               <thead>
                 <tr>
-                  <th>Decision Factor</th>
-                  <th>Luxury Estate Showrooms</th>
+                  <th>Factor</th>
+                  <th>Estate Showrooms</th>
                   <th>Industrial Cablers</th>
                   <th>Acoustic Environments</th>
                 </tr>
@@ -1629,7 +1843,7 @@
                       <td><strong>${escapeHtml(r.criterion)}</strong></td>
                       <td>${escapeHtml(r.luxury)}</td>
                       <td>${escapeHtml(r.industrial)}</td>
-                      <td class="highlight-col">✓ ${escapeHtml(r.ae)}</td>
+                      <td class="highlight-col">${escapeHtml(r.ae)}</td>
                     </tr>
                   `;
                 }).join('')}
@@ -1642,36 +1856,40 @@
 
     function renderP2() {
       return `
-        <section>
-          <div class="card-top">
-            <span class="eyebrow">P2 · HOME SERVICES</span>
-            <span class="segment-pill home">◆ Home</span>
-          </div>
-          <h1 class="display-hero">Home Low-Voltage &amp; <em>Acoustic</em> Craft</h1>
-          <div class="callout-band">
-            <strong>Built for Arizona Construction:</strong> Stucco wire lath, CMU block walls, and 115°F garage closets break consumer mesh gear. Every service below uses concealed cabling and an Open Ecosystem you own.
+        <section class="media-banner">
+          <img src="${IMAGES.home}" alt="Modern Scottsdale twilight living room with fluted walnut acoustic panels and recessed speakers" />
+          <div class="media-banner-scrim">
+            <span class="eyebrow">P2 / HOME SERVICES</span>
+            <h1 class="display-hero" style="margin-bottom:4px;">Home Low-Voltage &amp; Acoustics</h1>
           </div>
         </section>
-        <section class="grid-2">
-          ${HOME_SERVICES.map(renderServiceCard).join('')}
+
+        <div class="callout-band">
+          <strong>Arizona Construction Ready:</strong> Stucco wire lath, CMU block walls, and 115°F garage closets break consumer mesh gear. Every service uses concealed cabling and an Open Ecosystem you own.
+        </div>
+
+        <section class="hairline-grid hairline-grid-2">
+          ${HOME_SERVICES.map(renderServiceCell).join('')}
         </section>
       `;
     }
 
     function renderP3() {
       return `
-        <section>
-          <div class="card-top">
-            <span class="eyebrow">P3 · LIGHT OFFICE SERVICES</span>
-            <span class="segment-pill office">■ Light Office</span>
-          </div>
-          <h1 class="display-hero">Clean Infrastructure for <em>Light Offices</em></h1>
-          <div class="callout-band">
-            <strong>One Specialist Partner:</strong> Executive offices, medical/dental clinics, CPA/law practices, and studios get conference AV, Rack Remediation, and Speech-Privacy Masking without enterprise wait times.
+        <section class="media-banner">
+          <img src="${IMAGES.office}" alt="Modern Arizona office conference room with charcoal acoustic panels and concealed cabling" />
+          <div class="media-banner-scrim">
+            <span class="eyebrow">P3 / OFFICE SERVICES</span>
+            <h1 class="display-hero" style="margin-bottom:4px;">Clean Infrastructure for Offices</h1>
           </div>
         </section>
-        <section class="grid-2">
-          ${OFFICE_SERVICES.map(renderServiceCard).join('')}
+
+        <div class="callout-band">
+          <strong>Single Partner for Suites &amp; Clinics:</strong> Executive offices, medical or dental suites, CPA/law practices, and studios get conference AV, Rack Remediation, and Speech-Privacy Masking without enterprise wait times.
+        </div>
+
+        <section class="hairline-grid hairline-grid-2">
+          ${OFFICE_SERVICES.map(renderServiceCell).join('')}
         </section>
       `;
     }
@@ -1679,44 +1897,49 @@
     function renderP4() {
       return `
         <section>
-          <span class="eyebrow">P4 · SERVICE AREAS (SCOTTSDALE ↔ GLENDALE)</span>
-          <h1 class="display-hero">Areas We Serve Across <em>East &amp; West Valley</em></h1>
+          <span class="eyebrow">P4 / SERVICE AREAS (SCOTTSDALE &amp; GLENDALE)</span>
+          <h1 class="display-hero">East &amp; West Valley Coverage</h1>
           <p class="lead-copy">
-            Direct Home and Light Office dispatch across two primary Arizona Service Corridors—modeled on clean regional coverage with direct email access to info@acousticenvironments.com.
+            Home and Office dispatch across two primary Arizona Service Corridors, with direct inquiry to info@acousticenvironments.com.
           </p>
           <div class="jump-pills" role="navigation" aria-label="Service corridor quick links">
             <button class="jump-pill ${state.activeRegionFilter === 'region-scottsdale' ? 'active' : ''}" data-action="jump-region" data-region="region-scottsdale" data-corridor="scottsdale" type="button">
-              #region-scottsdale · Scottsdale &amp; East Valley
+              #region-scottsdale / Scottsdale &amp; East Valley
             </button>
             <button class="jump-pill ${state.activeRegionFilter === 'region-glendale' ? 'active' : ''}" data-action="jump-region" data-region="region-glendale" data-corridor="glendale" type="button">
-              #region-glendale · Glendale &amp; West Valley
+              #region-glendale / Glendale &amp; West Valley
             </button>
             <button class="jump-pill" data-action="jump-faq" type="button">
-              Service Areas FAQ ↓
+              Service Areas FAQ
             </button>
           </div>
         </section>
 
         ${CORRIDOR_DATA.map(function (corridor) {
           return `
-            <section id="${corridor.anchor}">
-              <div class="card-top" style="margin-bottom:8px;">
-                <span class="eyebrow">#${corridor.anchor} · SERVICE CORRIDOR</span>
-                <span class="corridor-badge">◆■ Home &amp; Light Office</span>
+            <section id="${corridor.anchor}" style="display:flex;flex-direction:column;gap:16px;">
+              <div class="media-banner">
+                <img src="${corridor.image}" alt="${escapeHtml(corridor.imageAlt)}" />
+                <div class="media-banner-scrim">
+                  <div class="cell-top">
+                    <span class="eyebrow">#${corridor.anchor} / SERVICE CORRIDOR</span>
+                    <span class="corridor-badge">Home &amp; Office</span>
+                  </div>
+                  <h2 class="display-h2" style="margin-bottom:0;">${escapeHtml(corridor.headline)}</h2>
+                </div>
               </div>
-              <h2 class="display-h2">${escapeHtml(corridor.headline)}</h2>
-              <p class="lead-copy" style="margin-bottom:14px;">${escapeHtml(corridor.summary)}</p>
-              <div class="grid-3">
+              <p class="lead-copy" style="margin-bottom:0;">${escapeHtml(corridor.summary)}</p>
+              <div class="hairline-grid hairline-grid-3">
                 ${corridor.neighborhoods.map(function (nb) {
                   return `
-                    <article class="card">
-                      <div class="card-top">
-                        <span class="corridor-badge">◆■ Home &amp; Light Office</span>
+                    <article class="service-cell">
+                      <div class="cell-top">
+                        <span class="corridor-badge">Home &amp; Office</span>
                       </div>
-                      <h3 class="card-title">${escapeHtml(nb.name)}</h3>
-                      <p class="card-body">${escapeHtml(nb.areas)}</p>
+                      <h3 class="cell-title">${escapeHtml(nb.name)}</h3>
+                      <p class="cell-body">${escapeHtml(nb.areas)}</p>
                       <button class="btn btn-action" data-action="prefill-neighborhood" data-corridor="${corridor.id}" data-neighborhood="${escapeHtml(nb.name)}" type="button">
-                        Inquire in ${escapeHtml(nb.name)} →
+                        <span>Inquire in ${escapeHtml(nb.name)}</span>${svgIcon('arrow')}
                       </button>
                     </article>
                   `;
@@ -1729,9 +1952,9 @@
         <hr class="hairline" />
 
         <section id="service-areas-faq">
-          <span class="eyebrow eyebrow-muted">SERVICE AREAS FAQ</span>
-          <h2 class="display-h2">Frequently Asked Questions</h2>
-          <div class="faq-list" style="margin-top:12px;">
+          <span class="eyebrow eyebrow-muted">FAQ</span>
+          <h2 class="display-h2" style="margin-bottom:14px;">Service Area Questions</h2>
+          <div class="faq-list">
             ${FAQ_ITEMS.map(function (item, idx) {
               return `
                 <details class="faq-item"${idx === 0 ? ' open' : ''}>
@@ -1747,47 +1970,57 @@
 
     function renderDraftBox(brief) {
       const draft = buildEmailDraft(brief);
+      const previewImg = getPreviewImageForBrief(brief);
       return `
-        <div class="card-top">
-          <span class="eyebrow">LIVE EMAIL PREVIEW</span>
-          <span class="spec-tag tabular">${draft.mailtoCharCount} / ${MAX_MAILTO_BODY_CHARS} URI chars</span>
+        <div class="draft-media">
+          <img src="${previewImg.src}" alt="${escapeHtml(previewImg.label)}" />
+          <div class="draft-media-caption">
+            <span>${escapeHtml(previewImg.label)}</span>
+            <span class="tabular">${draft.mailtoCharCount} / ${MAX_MAILTO_BODY_CHARS}</span>
+          </div>
         </div>
+        <div class="draft-inner">
+          <div class="cell-top">
+            <span class="eyebrow">LIVE EMAIL PREVIEW</span>
+            <span class="spec-tag tabular">${draft.mailtoCharCount} / ${MAX_MAILTO_BODY_CHARS} URI chars</span>
+          </div>
 
-        ${state.validationAttempted && !draft.valid
-          ? `<div class="status-cue danger">${escapeHtml(draft.validationMessage)}</div>`
-          : draft.valid
-            ? `<div class="status-cue ok">✓ Ready for ${RECIPIENT_EMAIL}</div>`
-            : `<div class="status-cue warn">• Select Space &amp; Corridor to unlock send actions</div>`
-        }
+          ${state.validationAttempted && !draft.valid
+            ? `<div class="status-cue danger">${svgIcon('alert')}<span>${escapeHtml(draft.validationMessage)}</span></div>`
+            : draft.valid
+              ? `<div class="status-cue ok">${svgIcon('check')}<span>Ready for ${RECIPIENT_EMAIL}</span></div>`
+              : `<div class="status-cue warn">${svgIcon('alert')}<span>Select Space and Corridor to enable send actions.</span></div>`
+          }
 
-        ${draft.truncated
-          ? `<div class="status-cue warn">⚠ Note exceeds 1,500 URI chars — mailto trims tail; Copy Summary keeps full text.</div>`
-          : ''
-        }
+          ${draft.truncated
+            ? `<div class="status-cue warn">${svgIcon('alert')}<span>Note exceeds 1,500 URI chars. Mailto trims the tail; Copy keeps full text.</span></div>`
+            : ''
+          }
 
-        ${state.lastActionStatus
-          ? `<div class="status-cue ok">${escapeHtml(state.lastActionStatus)}</div>`
-          : ''
-        }
+          ${state.lastActionStatus
+            ? `<div class="status-cue ok">${svgIcon('check')}<span>${escapeHtml(state.lastActionStatus)}</span></div>`
+            : ''
+          }
 
-        <div style="font-size:0.82rem;color:var(--text-secondary);">
-          <div><strong>To:</strong> <span class="tabular">${RECIPIENT_EMAIL}</span></div>
-          <div><strong>Subject:</strong> ${escapeHtml(draft.subject)}</div>
-        </div>
+          <div style="font-size:0.82rem;color:var(--text-secondary);">
+            <div><strong>To:</strong> <span class="tabular">${RECIPIENT_EMAIL}</span></div>
+            <div><strong>Subject:</strong> ${escapeHtml(draft.subject)}</div>
+          </div>
 
-        <pre class="draft-pre">${escapeHtml(draft.mailtoBody)}</pre>
+          <pre class="draft-pre">${escapeHtml(draft.mailtoBody)}</pre>
 
-        <div class="btn-row">
-          <button class="btn btn-primary" data-action="launch-mailto" type="button">Open Pre-Filled Email</button>
-          <button class="btn btn-secondary" data-action="copy-summary" type="button">Copy Ready-to-Send Email</button>
-          <button class="btn btn-secondary btn-sm" data-action="open-fallback-dialog" type="button">Manual Copy Modal</button>
+          <div class="btn-row">
+            <button class="btn btn-primary" data-action="launch-mailto" type="button">Open Pre-Filled Email</button>
+            <button class="btn btn-secondary" data-action="copy-summary" type="button">Copy Email &amp; Brief</button>
+            <button class="btn btn-secondary btn-sm" data-action="open-fallback-dialog" type="button">Manual Copy Modal</button>
+          </div>
         </div>
       `;
     }
 
     function renderP5() {
       const b = state.brief;
-      const servicePool = b.space === 'light-office'
+      const servicePool = b.space === 'office'
         ? OFFICE_SERVICES
         : b.space === 'home'
           ? HOME_SERVICES
@@ -1798,20 +2031,20 @@
 
       return `
         <section>
-          <span class="eyebrow">P5 · SCOPE BRIEF COMPOSER</span>
-          <h1 class="display-hero">Send Your Scope Brief to <em>info@acousticenvironments.com</em></h1>
+          <span class="eyebrow">P5 / SCOPE BRIEF COMPOSER</span>
+          <h1 class="display-hero">Email <span class="hero-email-inline">info@acousticenvironments.com</span></h1>
           <p class="lead-copy">
-            Pick your space, Service Corridor, and focus areas below to launch a pre-filled email or copy a ready-to-paste brief for Gmail or Outlook.
+            Choose your space, Service Corridor, and service topics to generate a direct email or copyable Scope Brief.
           </p>
         </section>
 
         <section class="composer-grid" id="inquire">
-          <div class="card">
+          <div class="panel-box">
             <div class="field-group ${spaceInvalid ? 'is-invalid' : ''}">
               <span class="field-label">1. Space Type (Required)</span>
               <div class="chip-group" role="radiogroup" aria-label="Space type">
-                <button class="chip-btn" aria-pressed="${b.space === 'home'}" data-action="set-space" data-value="home" type="button">◆ Home</button>
-                <button class="chip-btn office-active" aria-pressed="${b.space === 'light-office'}" data-action="set-space" data-value="light-office" type="button">■ Light Office</button>
+                <button class="chip-btn" aria-pressed="${b.space === 'home'}" data-action="set-space" data-value="home" type="button">${svgIcon('home')}<span>Home</span></button>
+                <button class="chip-btn office-active" aria-pressed="${b.space === 'office'}" data-action="set-space" data-value="office" type="button">${svgIcon('office')}<span>Office</span></button>
               </div>
             </div>
 
@@ -1830,21 +2063,21 @@
             </div>
 
             <div class="field-group">
-              <span class="field-label">4. Service Focus (Optional — defaults to General Consultation)</span>
+              <span class="field-label">4. Service Focus (Optional)</span>
               <div class="chip-group">
                 ${servicePool.map(function (svc) {
                   const active = (b.services || []).includes(svc.title);
-                  return `<button class="chip-btn" aria-pressed="${active}" data-action="toggle-service" data-service="${escapeHtml(svc.title)}" type="button">${active ? '✓ ' : ''}${escapeHtml(svc.title)}</button>`;
+                  return `<button class="chip-btn" aria-pressed="${active}" data-action="toggle-service" data-service="${escapeHtml(svc.title)}" type="button">${active ? svgIcon('check') : ''}<span>${escapeHtml(svc.title)}</span></button>`;
                 }).join('')}
               </div>
             </div>
 
-            <div class="field-group" style="margin-bottom:4px;">
+            <div class="field-group" style="margin-bottom:0;">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
                 <label class="field-label" for="composer-note">5. Project Notes (Optional)</label>
                 <button class="btn btn-secondary btn-sm" data-action="toggle-long-note" type="button">Test 1,500+ Char Guard</button>
               </div>
-              <textarea id="composer-note" class="textarea" placeholder="Wall type (stucco/block), number of rooms or workstations, conference room goals..." data-action="input-note">${escapeHtml(b.note || '')}</textarea>
+              <textarea id="composer-note" class="textarea" placeholder="Wall construction (stucco or block), room count, conference AV needs..." data-action="input-note">${escapeHtml(b.note || '')}</textarea>
             </div>
           </div>
 
@@ -1862,23 +2095,23 @@
         { token: '--bg-surface-alt', label: 'Surface Alt' },
         { token: '--text-primary', label: 'Text Primary' },
         { token: '--text-secondary', label: 'Text Secondary' },
-        { token: '--accent-primary', label: 'Sonoran Copper' },
-        { token: '--accent-secondary', label: 'Desert Sage' },
+        { token: '--accent-primary', label: 'Bronze Copper' },
+        { token: '--accent-secondary', label: 'Muted Sage' },
         { token: '--status-ok', label: 'Status OK' },
         { token: '--status-warn', label: 'Status Warn' },
         { token: '--status-danger', label: 'Status Danger' },
-        { token: '--border-hairline', label: 'Hairline Border' }
+        { token: '--border-strong', label: 'Strong Border' }
       ];
 
       return `
         <section>
-          <span class="eyebrow">DS1 · DESIGN SYSTEM PRIMITIVES</span>
-          <h1 class="display-hero">Tokens, Typography &amp; <em>Atomic Primitives</em></h1>
-          <p class="lead-copy">Swatches read live CSS variables directly and react immediately to the top Light / Dark theme toggle.</p>
+          <span class="eyebrow">DS1 / DESIGN SYSTEM PRIMITIVES</span>
+          <h1 class="display-hero">Sonoran Obsidian Tokens &amp; Primitives</h1>
+          <p class="lead-copy">Single dark-mode palette engineered for low-glare reading and architectural photography.</p>
         </section>
 
         <section>
-          <span class="eyebrow eyebrow-muted">COLOR TOKENS (${state.theme.toUpperCase()} MODE)</span>
+          <span class="eyebrow eyebrow-muted">DARK MODE COLOR TOKENS</span>
           <div class="swatch-grid" style="margin-top:10px;">
             ${swatches.map(function (s) {
               return `
@@ -1895,11 +2128,11 @@
         </section>
 
         <section>
-          <span class="eyebrow eyebrow-muted">TYPOGRAPHY SCALE &amp; TABULAR ALIGNMENT</span>
-          <div class="card" style="margin-top:10px;">
-            <div class="display-hero" style="margin:0;">Instrument Serif Display</div>
-            <div class="display-h2" style="margin:0;">Section Heading <em>with Italic Emphasis</em></div>
-            <p style="margin:0;">Plus Jakarta Sans body copy engineered for clean architectural readability across mobile and desktop.</p>
+          <span class="eyebrow eyebrow-muted">TYPOGRAPHY SCALE &amp; TABULAR NUMERALS</span>
+          <div class="panel-box" style="margin-top:10px;">
+            <div class="display-hero" style="margin:0;">Plus Jakarta Sans Display</div>
+            <div class="display-h2" style="margin:0;">Architectural Section Heading</div>
+            <p style="margin:0;color:var(--text-secondary);">Inter body copy with crisp contrast across desktop and mobile viewports.</p>
             <div class="tabular" style="font-family:var(--font-mono);font-size:0.84rem;color:var(--text-secondary);">
               JetBrains Mono Tabular: 001 / 1,500 · 888 / 1,500 · info@acousticenvironments.com
             </div>
@@ -1908,23 +2141,26 @@
 
         <section>
           <span class="eyebrow eyebrow-muted">8 ATOMIC PRIMITIVES (DS1)</span>
-          <div class="card" style="margin-top:10px;gap:14px;">
-            <div><span class="eyebrow">1. EyebrowLabel · REGION · #region-scottsdale</span></div>
-            <div><span class="display-h2" style="margin:0;font-size:1.5rem;">2. DisplayHeadline <em>Arizona Precision</em></span></div>
+          <div class="panel-box" style="margin-top:10px;">
+            <div><span class="eyebrow">1. EyebrowLabel / #region-scottsdale</span></div>
+            <div><span class="display-h2" style="margin:0;font-size:1.45rem;">2. DisplayHeadline</span></div>
             <div><span style="font-size:0.78rem;color:var(--text-muted);">3. HairlineDivider:</span><hr class="hairline" style="margin-top:6px;" /></div>
             <div class="btn-row">
-              <span class="corridor-badge">4. ◆■ Home &amp; Light Office</span>
-              <span class="segment-pill home">5a. ◆ Home</span>
-              <span class="segment-pill office">5b. ■ Light Office</span>
+              <span class="corridor-badge">4. Home &amp; Office</span>
+              <span class="segment-pill home">${svgIcon('home')}5a. Home</span>
+              <span class="segment-pill office">${svgIcon('office')}5b. Office</span>
             </div>
             <div class="btn-row">
-              <span class="status-cue ok">6a. ✓ Ready</span>
-              <span class="status-cue warn">6b. ⚠ URI Trimmed</span>
-              <span class="status-cue danger">6c. ⚠ Required</span>
+              <span class="status-cue ok">${svgIcon('check')}6a. Ready</span>
+              <span class="status-cue warn">${svgIcon('alert')}6b. URI Trimmed</span>
+              <span class="status-cue danger">${svgIcon('alert')}6c. Required</span>
             </div>
             <div class="btn-row">
-              <div class="spec-tile"><div class="spec-num tabular">7. STEP 01 · 12 SERVICES</div><strong>SpecMetricTile</strong></div>
-              <a class="email-chip" href="mailto:${RECIPIENT_EMAIL}">8. ✉ ${RECIPIENT_EMAIL}</a>
+              <div class="spec-tile" style="border:1px solid var(--border-hairline);border-radius:var(--radius-sm);">
+                <div class="spec-num tabular">7. STEP 01 / 12 SERVICES</div>
+                <strong>SpecMetricTile</strong>
+              </div>
+              <a class="email-chip" href="mailto:${RECIPIENT_EMAIL}">${svgIcon('mail')}<span>8. ${RECIPIENT_EMAIL}</span></a>
             </div>
           </div>
         </section>
@@ -1934,33 +2170,32 @@
     function renderDS2() {
       return `
         <section>
-          <span class="eyebrow">DS2 · INTERACTIVE CONTROLS &amp; PATTERNS</span>
-          <h1 class="display-hero">Buttons, Chips, Dialogs &amp; <em>Composite Cards</em></h1>
+          <span class="eyebrow">DS2 / INTERACTIVE CONTROLS &amp; COMPOSITE PATTERNS</span>
+          <h1 class="display-hero">Buttons, Hairline Cells, Dialogs &amp; Photo Cards</h1>
         </section>
 
-        <section class="card">
+        <section class="panel-box">
           <span class="eyebrow eyebrow-muted">BUTTON HIERARCHY (44PX+ TOUCH TARGETS)</span>
           <div class="btn-row">
-            <button class="btn btn-primary" type="button" data-action="demo-toast" data-msg="✓ Primary button triggered">Primary CTA</button>
-            <button class="btn btn-secondary" type="button" data-action="demo-toast" data-msg="✓ Secondary button triggered">Secondary</button>
-            <button class="btn btn-action" type="button" data-action="demo-toast" data-msg="✓ Action link triggered">Action Pre-Fill →</button>
+            <button class="btn btn-primary" type="button" data-action="demo-toast" data-msg="Primary CTA triggered">Primary CTA</button>
+            <button class="btn btn-secondary" type="button" data-action="demo-toast" data-msg="Secondary button triggered">Secondary</button>
+            <button class="btn btn-action" type="button" data-action="demo-toast" data-msg="Action link triggered"><span>Scope this</span>${svgIcon('arrow')}</button>
             <button class="btn btn-secondary btn-sm" type="button" data-action="open-fallback-dialog">Open &lt;dialog&gt;</button>
             <button class="btn btn-primary" type="button" disabled>Disabled</button>
           </div>
         </section>
 
         <section class="grid-2">
-          ${renderServiceCard(HOME_SERVICES[1])}
-          <article class="card">
-            <div class="card-top">
-              <span class="corridor-badge">◆■ Home &amp; Light Office</span>
-              <span class="eyebrow">#region-glendale</span>
+          <div class="hairline-grid">
+            ${renderServiceCell(HOME_SERVICES[1])}
+          </div>
+          <article class="photo-card">
+            <img src="${IMAGES.rack}" alt="Matte-black low-voltage equipment rack with labeled Cat6A patch panel" />
+            <div class="photo-card-overlay">
+              <span class="corridor-badge" style="align-self:flex-start;">Labeled Handoff</span>
+              <h3 class="cell-title">Editorial Photo Card Specimen</h3>
+              <p class="cell-body" style="flex:none;">Replaces empty icon boxes with direct architectural photography.</p>
             </div>
-            <h3 class="card-title">NeighborhoodCard Specimen</h3>
-            <p class="card-body">Arrowhead Ranch, Westgate, Historic Downtown Glendale — residential &amp; boutique suite dispatch.</p>
-            <button class="btn btn-action" data-action="prefill-neighborhood" data-corridor="glendale" data-neighborhood="Glendale (Arrowhead Ranch)" type="button">
-              Inquire in Glendale →
-            </button>
           </article>
         </section>
 
@@ -1987,12 +2222,12 @@
       }
       return filtered.map(function (item) {
         return `
-          <article class="card">
-            <div class="card-top">
+          <article class="service-cell">
+            <div class="cell-top">
               <span class="eyebrow">${escapeHtml(item.category)}</span>
             </div>
-            <h3 class="card-title">${escapeHtml(item.term)}</h3>
-            <p class="card-body">${escapeHtml(item.definition)}</p>
+            <h3 class="cell-title">${escapeHtml(item.term)}</h3>
+            <p class="cell-body">${escapeHtml(item.definition)}</p>
             <div>
               <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-muted);">Avoid:</span>
               ${item.avoid.map(function (a) { return `<span class="avoid-chip">${escapeHtml(a)}</span>`; }).join('')}
@@ -2006,9 +2241,9 @@
       const categories = ['all', 'Property & Coverage', 'Low-Voltage & Acoustic Craft', 'Engagement & Delivery'];
       return `
         <section>
-          <span class="eyebrow">DS3 · DOMAIN GLOSSARY (SYNCED 1:1 WITH GLOSSARY.MD)</span>
+          <span class="eyebrow">DS3 / DOMAIN GLOSSARY (SYNCED 1:1 WITH GLOSSARY.MD)</span>
           <h1 class="display-hero">Canonical Vocabulary (${GLOSSARY_TERMS.length} Terms)</h1>
-          <div class="card" style="margin-top:10px;">
+          <div class="panel-box" style="margin-top:10px;">
             <input class="input" type="search" placeholder="Search glossary terms or avoided synonyms..." value="${escapeHtml(state.glossaryQuery)}" data-action="glossary-search" />
             <div class="chip-group">
               ${categories.map(function (cat) {
@@ -2019,7 +2254,7 @@
           </div>
         </section>
 
-        <section class="grid-2" id="glossary-results">
+        <section class="hairline-grid hairline-grid-2" id="glossary-results">
           ${renderGlossaryCards()}
         </section>
       `;
@@ -2044,10 +2279,6 @@
       const frame = document.getElementById('device-frame');
       frame.className = 'device-frame ' + state.viewport;
 
-      document.documentElement.dataset.theme = state.theme;
-      const meta = document.querySelector('meta[name="color-scheme"]');
-      if (meta) meta.setAttribute('content', state.theme === 'dark' ? 'dark light' : 'light dark');
-
       const studioTabs = document.querySelectorAll('#studio-tablist [data-view]');
       studioTabs.forEach(function (btn) {
         btn.setAttribute('aria-selected', btn.dataset.view === state.activeView ? 'true' : 'false');
@@ -2055,7 +2286,6 @@
 
       document.getElementById('scenario-btn').textContent = 'Scenario: ' + SCENARIOS[state.scenarioIndex].label;
       document.getElementById('viewport-btn').textContent = state.viewport === 'mobile' ? 'Viewport: Mobile (396px)' : 'Viewport: Desktop (1120px)';
-      document.getElementById('theme-btn').textContent = 'Theme: ' + (state.theme === 'light' ? 'Light' : 'Dark');
 
       appRoot.innerHTML = `
         ${renderAppHeader()}
@@ -2063,8 +2293,8 @@
           ${renderActiveView()}
         </main>
         <footer class="app-footer">
-          <div><strong>Acoustic Environments</strong> · Scottsdale &amp; Glendale, AZ · Home &amp; Light Office Low-Voltage</div>
-          <a class="email-chip" href="mailto:${RECIPIENT_EMAIL}">✉ ${RECIPIENT_EMAIL}</a>
+          <div><strong>Acoustic Environments</strong> · Scottsdale &amp; Glendale, AZ · Home &amp; Office Low-Voltage</div>
+          <a class="email-chip" href="mailto:${RECIPIENT_EMAIL}">${svgIcon('mail')}<span>${RECIPIENT_EMAIL}</span></a>
         </footer>
       `;
     }
@@ -2116,10 +2346,6 @@
         showToast('Loaded scenario: ' + sc.label);
       } else if (action === 'toggle-viewport') {
         state.viewport = state.viewport === 'desktop' ? 'mobile' : 'desktop';
-        render();
-      } else if (action === 'toggle-theme') {
-        state.theme = state.theme === 'light' ? 'dark' : 'light';
-        try { localStorage.setItem('ae_storyboard_theme', state.theme); } catch (err) {}
         render();
       } else if (action === 'prefill-service') {
         const svc = target.dataset.service;
@@ -2181,7 +2407,7 @@
           showToast('Select Space and Corridor first');
           return;
         }
-        state.lastActionStatus = '✓ Email client opened for ' + RECIPIENT_EMAIL;
+        state.lastActionStatus = 'Email client opened for ' + RECIPIENT_EMAIL;
         render();
         showToast('Launching mailto:' + RECIPIENT_EMAIL);
         window.location.href = draft.mailtoUrl;
@@ -2196,9 +2422,9 @@
         }
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(draft.clipboardPayload).then(function () {
-            state.lastActionStatus = '✓ Copied full Scope Brief to clipboard';
+            state.lastActionStatus = 'Copied full Scope Brief to clipboard';
             render();
-            showToast('✓ Copied to clipboard — paste into Gmail or Outlook');
+            showToast('Copied to clipboard — paste into Gmail or Outlook');
           }).catch(function () {
             openManualCopyDialog();
           });
@@ -2218,7 +2444,7 @@
         state.glossaryCategory = target.dataset.cat;
         render();
       } else if (action === 'demo-toast') {
-        showToast(target.dataset.msg || '✓ Action verified');
+        showToast(target.dataset.msg || 'Action verified');
       }
     });
 
